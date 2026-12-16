@@ -1,0 +1,3222 @@
+/* only for detail animal page */
+@font-face {
+    font-family: 'fc3font';
+    src: url('../farcry3_font/FARCEB__.TTF') format('truetype');
+}
+
+html, body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    background: transparent;
+}
+
+.detail-animal {
+    padding: 90px 20px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-self: flex-start;
+    width: fit-content;
+    white-space: nowrap;
+    color: white;
+    font-family: 'fc3font', Impact, sans-serif;
+    text-decoration: none;
+    font-size: 18px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    line-height: 1;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+.back-btn:hover {
+    color: #b0c4de;
+    transform: translateX(-5px);
+}
+
+.animal_outer-title {
+    font-family: 'fc3font', Impact, sans-serif;
+    font-size: 42px;
+    letter-spacing: 2px;
+    color: white;
+    text-transform: uppercase;
+    margin: 0 0 15px 90px;
+    padding: 0;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    box-sizing: border-box;
+}
+
+.animal-portrait {
+    position: relative;
+    z-index: 2;
+    margin-right: -100px;
+    flex-shrink: 0;
+}
+.animal-portrait img {
+    height: 550px;
+    width: auto;
+    display: block;
+    filter: drop-shadow(5px 5px 12px rgba(0, 0, 0, 0.8));
+    object-fit: contain;
+}
+
+.animal-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.animal-content {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    margin-top: 20px;
+    clear: both;
+}
+
+.animal_card_title {
+    font-family: 'fc3font', Impact, sans-serif !important;
+    font-size: 50px;
+    letter-spacing: 2px;
+    color: white;
+    text-transform: uppercase;
+    margin: 0 0 15px 0;
+    padding-bottom: 10px;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+    padding-left: 1px;
+    text-align: left;
+    padding-right: 60px;
+}
+
+.animal_detailcard {
+    position: relative;
+    z-index: 1;
+    background: rgba(10, 25, 35, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 25px 25px 25px 20px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 500px;
+    overflow-y: auto;
+    max-height: 430px;
+}
+.animal_detailcard p {
+    line-height: 1.4;
+    font-size: 18px;
+    color: #e0e0e0;
+    font-family: Arial, sans-serif;
+    text-align: justify;
+    margin: 0;
+}
+
+/* for scrollbar on detail animal */
+.animal_detailcard::-webkit-scrollbar {
+    width: 6px;
+}
+.animal_detailcard::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+}
+.animal_detailcard::-webkit-scrollbar-thumb {
+    background: #ffffff;
+    border-radius: 2px;
+}
+
+/* for mobile view */
+@media screen and (max-width: 768px) {
+    main.detail-animal#animalSection {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 0 15px;
+        margin: 0 auto;
+        box-sizing: border-box;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    .back-btn {
+        position: absolute;
+        top: 75px;
+        left: 15px;
+        margin-bottom: 0;
+        z-index: 10;
+    }
+
+    .animal_outer-title {
+        display: none;
+    }
+
+    .animal-content {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start !important;
+        justify-content: center;
+        width: 100%;
+        position: relative;
+        max-width: 100%;
+        margin: 0 auto;
+        box-sizing: border-box;
+        padding-right: 15px;
+    }
+
+    .animal-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 0;
+        width: 100%;
+        flex: 1;
+    }
+
+    .animal_card_title {
+        font-size: 22px;
+        margin: 0 0 6px 0;
+        padding-left: 1px;
+        text-align: left;
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 52px;
+        line-height: 1.1;
+        align-items: flex-end;
+    }
+
+    .animal-portrait {
+        position: relative;
+        margin-right: -60px;
+        z-index: 5;
+        flex-shrink: 0;
+    }
+    .animal-portrait img {
+        height: 300px;
+        width: auto;
+        display: block;
+        margin-top: 60px;
+        object-fit: contain;
+    }
+
+    .animal_detailcard {
+        width: 100%;
+        min-width: 0 !important;
+        padding: 18px 15px;
+        max-height: 250px;
+        margin-left: -20px;
+        box-sizing: border-box;
+        overflow-y: scroll !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: auto !important;
+        scrollbar-color: white rgba(0, 0, 0, 0.4) !important;
+    }
+    .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+        text-align: justify;
+        -webkit-hyphens: auto;
+        -ms-hyphens: auto;
+        hyphens: auto;
+        word-break: break-word;
+    }
+    .animal_detailcard::-webkit-scrollbar {
+        display: block !important;
+        width: 5px !important;
+    }
+    .animal_detailcard::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.4) !important;
+    }
+    .animal_detailcard::-webkit-scrollbar-thumb {
+        background: white !important;
+        border-radius: 2px !important;
+    }
+    .animal_detailcard::-webkit-scrollbar-button,
+    .animal_detailcard::-webkit-scrollbar-button:single-button,
+    .animal_detailcard::-webkit-scrollbar-button:vertical:decrement,
+    .animal_detailcard::-webkit-scrollbar-button:vertical:increment {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+}
+
+
+/* Asian Black Bear */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-black-bear .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-black-bear .animal-portrait img {
+        height: 400px !important;
+        margin-top: 100px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-56px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-black-bear .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-black-bear .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-black-bear .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-black-bear .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-black-bear .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-black-bear .animal-portrait img {
+        height: 170px !important;
+        margin-top: 120px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-15px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-black-bear .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-black-bear .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-black-bear .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Tapir */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-tapir .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-tapir .animal-portrait img {
+        height: 280px !important;
+        margin-top: 60px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-56px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-tapir .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-tapir .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-tapir .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-tapir .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-tapir .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-tapir .animal-portrait img {
+        height: 170px !important;
+        margin-top: 120px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-15px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-tapir .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-tapir .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-tapir .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Bird of Paradise */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-bop .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-bop .animal-portrait img {
+        height: 270px !important;
+        margin-top: 130px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-20px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-bop .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-bop .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-bop .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-bop .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-bop .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-bop .animal-portrait img {
+        height: 110px !important;
+        margin-top: 130px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-2px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-bop .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-bop .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-bop .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Black Eagle */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-black-eagle .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-black-eagle .animal-portrait img {
+        height: 250px !important;
+        margin-top: 120px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-45px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-black-eagle .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-black-eagle .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-black-eagle .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-black-eagle .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-black-eagle .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-black-eagle .animal-portrait img {
+        height: 97px !important;
+        margin-top: 140px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-2px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-black-eagle .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-black-eagle .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-black-eagle .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Boar */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-boar .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-boar .animal-portrait img {
+        height: 395px !important;
+        margin-top: 90px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-50px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-boar .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-boar .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-boar .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-boar .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-boar .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-boar .animal-portrait img {
+        height: 200px !important;
+        margin-top: 100px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-12px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-boar .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-boar .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-boar .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Buffalo */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-buffalo .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-buffalo .animal-portrait img {
+        height: 385px !important;
+        margin-top: 92px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-45px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-buffalo .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-buffalo .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-buffalo .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-buffalo .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-buffalo .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-buffalo .animal-portrait img {
+        height: 170px !important;
+        margin-top: 107px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-12px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-buffalo .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-buffalo .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-buffalo .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Bull Shark */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-bull-shark .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-bull-shark .animal-portrait img {
+        height: 310px !important;
+        margin-top: 75px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-45px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-bull-shark .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-bull-shark .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-bull-shark .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-bull-shark .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-bull-shark .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-bull-shark .animal-portrait img {
+        height: 128px !important;
+        margin-top: 130px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-12px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-bull-shark .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-bull-shark .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-bull-shark .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Cassowary */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-cassowary .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-cassowary .animal-portrait img {
+        height: 420px !important;
+        margin-top: 60px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-50px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-cassowary .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-cassowary .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-cassowary .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-cassowary .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-cassowary .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-cassowary .animal-portrait img {
+        height: 250px !important;
+        margin-top: 70px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-12px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-cassowary .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-cassowary .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-cassowary .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Chicken */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-chicken .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-chicken .animal-portrait img {
+        height: 370px !important;
+        margin-top: 80px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-45px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-chicken .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-chicken .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-chicken .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-chicken .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-chicken .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-chicken .animal-portrait img {
+        height: 200px !important;
+        margin-top: 96px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-12px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-chicken .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-chicken .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-chicken .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Crab */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-crab .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-crab .animal-portrait img {
+        height: 220px !important;
+        margin-top: 166px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-55px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-crab .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-crab .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-crab .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-crab .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-crab .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-crab .animal-portrait img {
+        height: 102px !important;
+        margin-top: 158px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-19px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-crab .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-crab .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-crab .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Crocodile */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-crocodile .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-crocodile .animal-portrait img {
+        height: 175px !important;
+        margin-top: 166px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-50px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-crocodile .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-crocodile .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-crocodile .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-crocodile .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-crocodile .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-crocodile .animal-portrait img {
+        height: 64px !important;
+        margin-top: 169px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-19px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-crocodile .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-crocodile .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-crocodile .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Crow */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-crow .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-crow .animal-portrait img {
+        height: 300px !important;
+        margin-top: 50px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-50px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-crow .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-crow .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-crow .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-crow .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-crow .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-crow .animal-portrait img {
+        height: 180px !important;
+        margin-top: 115px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-14px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-crow .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-crow .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-crow .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Deer */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-deer .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-deer .animal-portrait img {
+        height: 430px !important;
+        margin-top: 33px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-50px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-deer .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-deer .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-deer .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-deer .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-deer .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-deer .animal-portrait img {
+        height: 240px !important;
+        margin-top: 84px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-14px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-deer .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-deer .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-deer .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Dingo */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-dingo .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-dingo .animal-portrait img {
+        height: 430px !important;
+        margin-top: 33px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-50px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-dingo .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-dingo .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-dingo .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-dingo .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-dingo .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-dingo .animal-portrait img {
+        height: 240px !important;
+        margin-top: 74px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-17px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-dingo .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-dingo .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-dingo .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Galapagos Tortoise */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-galapagos-tortoise .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-galapagos-tortoise .animal-portrait img {
+        height: 370px !important;
+        margin-top: 105px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-50px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-galapagos-tortoise .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-galapagos-tortoise .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-galapagos-tortoise .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-galapagos-tortoise .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-galapagos-tortoise .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-galapagos-tortoise .animal-portrait img {
+        height: 160px !important;
+        margin-top: 115px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-17px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-galapagos-tortoise .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-galapagos-tortoise .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-galapagos-tortoise .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Goat */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-goat .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-goat .animal-portrait img {
+        height: 400px !important;
+        margin-top: 105px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-60px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-goat .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-goat .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-goat .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-goat .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-goat .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-goat .animal-portrait img {
+        height: 200px !important;
+        margin-top: 100px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-20px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-goat .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-goat .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-goat .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Great White Shark */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-gws .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-gws .animal-portrait img {
+        height: 300px !important;
+        margin-top: 105px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-40px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-gws .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-gws .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-gws .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-gws .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-gws .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-gws .animal-portrait img {
+        height: 112px !important;
+        margin-top: 140px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-10px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-gws .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-gws .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-gws .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Hyena */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-hyena .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-hyena .animal-portrait img {
+        height: 330px !important;
+        margin-top: 95px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-50px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-hyena .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-hyena .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-hyena .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-hyena .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-hyena .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-hyena .animal-portrait img {
+        height: 180px !important;
+        margin-top: 115px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-15px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-hyena .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-hyena .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-hyena .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Jellyfish */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-jellyfish .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-jellyfish .animal-portrait img {
+        height: 400px !important;
+        margin-top: 80px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-20px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-jellyfish .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-jellyfish .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-jellyfish .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-jellyfish .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-jellyfish .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-jellyfish .animal-portrait img {
+        height: 180px !important;
+        margin-top: 115px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-2px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-jellyfish .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-jellyfish .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-jellyfish .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Komodo Dragon */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-komodo .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-komodo .animal-portrait img {
+        height: 250px !important;
+        margin-top: 190px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-49px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-komodo .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-komodo .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-komodo .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-komodo .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-komodo .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-komodo .animal-portrait img {
+        height: 87px !important;
+        margin-top: 167px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-17px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-komodo .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-komodo .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-komodo .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Leopard */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-leopard .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-leopard .animal-portrait img {
+        height: 320px !important;
+        margin-top: 140px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-49px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-leopard .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-leopard .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-leopard .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-leopard .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-leopard .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-leopard .animal-portrait img {
+        height: 120px !important;
+        margin-top: 150px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-17px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-leopard .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-leopard .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-leopard .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Macaque */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-macaque .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-macaque .animal-portrait img {
+        height: 400px !important;
+        margin-top: 60px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-55px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-macaque .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-macaque .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-macaque .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-macaque .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-macaque .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-macaque .animal-portrait img {
+        height: 230px !important;
+        margin-top: 90px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-17px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-macaque .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-macaque .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-macaque .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Manta Ray */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-manta-ray .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-manta-ray .animal-portrait img {
+        height: 340px !important;
+        margin-top: 70px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-45px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-manta-ray .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-manta-ray .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-manta-ray .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-manta-ray .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-manta-ray .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-manta-ray .animal-portrait img {
+        height: 130px !important;
+        margin-top: 126px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-17px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-manta-ray .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-manta-ray .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-manta-ray .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Moray Eel */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-moray .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-moray .animal-portrait img {
+        height: 310px !important;
+        margin-top: 126px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-48px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-moray .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-moray .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-moray .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-moray .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-moray .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-moray .animal-portrait img {
+        height: 112px !important;
+        margin-top: 115px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-18px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-moray.animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-moray .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-moray .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Perch */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-perch .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-perch .animal-portrait img {
+        height: 190px !important;
+        margin-top: 90px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-40px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-perch .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-perch .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-perch .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-perch .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-perch .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-perch .animal-portrait img {
+        height: 86px !important;
+        margin-top: 119px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-12px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-perch.animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-perch .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-perch .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Pig */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-pig .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-pig .animal-portrait img {
+        height: 286px !important;
+        margin-top: 70px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-60px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-pig .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-pig .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-pig .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-pig .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-pig .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-pig .animal-portrait img {
+        height: 160px !important;
+        margin-top: 90px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-21px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-pig.animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-pig .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-pig .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Rabid Dog */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-rabid-dog .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-rabid-dog .animal-portrait img {
+        height: 430px !important;
+        margin-top: 60px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-60px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-rabid-dog .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-rabid-dog .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-rabid-dog .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-rabid-dog .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-rabid-dog .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-rabid-dog .animal-portrait img {
+        height: 233px !important;
+        margin-top: 83px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-21px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-rabid-dog .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-rabid-dog .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-rabid-dog .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* River Fish */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-river-fish .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-river-fish .animal-portrait img {
+        height: 260px !important;
+        margin-top: 97px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-70px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-river-fish .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-river-fish .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-river-fish .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-river-fish .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-river-fish .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-river-fish .animal-portrait img {
+        height: 105px !important;
+        margin-top: 146px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-27px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-river-fish .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-river-fish .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-river-fish .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Sea Turtle */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-sea-turtle .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-sea-turtle .animal-portrait img {
+        height: 320px !important;
+        margin-top: 75px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-45px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-sea-turtle .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-sea-turtle .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-sea-turtle .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-sea-turtle .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-sea-turtle .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-sea-turtle .animal-portrait img {
+        height: 170px !important;
+        margin-top: 120px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-17px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-sea-turtle .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-sea-turtle .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-sea-turtle .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Seagull */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-seagull .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-seagull .animal-portrait img {
+        height: 230px !important;
+        margin-top: 170px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-45px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-seagull .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-seagull .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-seagull .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-seagull .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-seagull .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-seagull .animal-portrait img {
+        height: 84px !important;
+        margin-top: 157px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-17px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-seagull .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-seagull .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-seagull .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Snake */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-snake .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-snake .animal-portrait img {
+        height: 200px !important;
+        margin-top: 184px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-50px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-snake .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-snake .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-snake .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-snake .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-snake .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-snake .animal-portrait img {
+        height: 84px !important;
+        margin-top: 159px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-20px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-snake .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-snake .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-snake .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Sumatran tiger */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-tiger .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-tiger .animal-portrait img {
+        height: 400px !important;
+        margin-top: 100px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-45px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-tiger .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-tiger .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-tiger .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-tiger .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-tiger .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-tiger .animal-portrait img {
+        height: 210px !important;
+        margin-top: 110px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-14px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-tiger .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-tiger .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-tiger .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Vulture */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-vulture .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-vulture .animal-portrait img {
+        height: 420px !important;
+        margin-top: 78px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-45px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-vulture .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-vulture .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-vulture .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-vulture .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-vulture .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-vulture .animal-portrait img {
+        height: 210px !important;
+        margin-top: 97px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-14px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-vulture .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-vulture .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-vulture .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Black Panther */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-blackpanther .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-blackpanther .animal-portrait img {
+        height: 298px !important;
+        margin-top: 130px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-47px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-blackpanther .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-blackpanther .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-blackpanther .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-blackpanther .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-blackpanther .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-blackpanther .animal-portrait img {
+        height: 124px !important;
+        margin-top: 130px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-19px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-blackpanther .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-blackpanther .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-blackpanther .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* White Belly Tapir */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .animal-asian-tapir .animal-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .animal-asian-tapir .animal-portrait img {
+        height: 350px !important;
+        margin-top: 95px; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-55px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .animal-asian-tapir .animal_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama animal berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .animal-asian-tapir .animal_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .animal-asian-tapir .animal-content {
+        justify-content: flex-start !important;
+    }
+
+    .animal-asian-tapir .animal-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .animal-asian-tapir .animal-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .animal-asian-tapir .animal-portrait img {
+        height: 180px !important;
+        margin-top: 95px !important; /* menyesuaikan posisi animal agar agak ke bawah */
+        transform: translateX(-21px) !important; /* agar bagian animal tumpang tindih dengan card */
+    }
+
+    .animal-asian-tapir .animal_card_title {
+        text-align: left !important; /* agar nama animal berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .animal-asian-tapir .animal_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .animal-asian-tapir .animal_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}

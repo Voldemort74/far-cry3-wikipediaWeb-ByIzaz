@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Animals</title>
+    <link rel="stylesheet" href="../farcry3_mywiki.css">
+    <link rel="stylesheet" href="fc3_animal_detail.css">
+    <style>
+        body {
+            background-image: url(../fc3_background2.jpg);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: scroll;
+        }
+    </style>
+</head>
+<body>
+    <header class="fc3-navbar">
+        <div class="nav-left">
+            <button class="chara-mbtn" onclick="toggleSidebar()">☰</button>
+            <a href="../farcry3_mywiki.html" class="nav-logo-link" arial-label="Home">
+                <div class="nav-logo">
+                    <img src="../fc3_logo.png" alt="Far Cry 3">
+                </div>
+            </a>
+            <span class="nav-title">MyWiki by Izaz</span>
+        </div>
+    </header>
+
+    <nav class="nav-sidebar" id="sidebarMenu">
+        <a href="../farcry3_mywiki.html">HOME</a>
+        <a href="../fc3_character/fc3_chara.html">CHARACTERS</a>
+        <a href="../fc3_map_revisi/fc3_map.html">MAPS</a>
+        <a href="fc3_animals.html">ANIMALS</a>
+        <a href="../fc3_weapons/fc3_weapons.html">WEAPONS</a>
+    </nav>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- detail animal section -->    
+    <main class="detail-animal" id="animalSection" style="display:none">
+        <a href="fc3_animals.html" class="back-btn">← BACK TO LIST</a>
+            
+        <div class="animal-content">
+            <div class="animal-portrait">
+                <img id="animal-img" src="" alt="Animal Image">
+            </div>
+
+            <div class="animal-wrapper">
+                <h1 id="animal-name" class="animal_card_title">LOADING</h1>
+                <div class="animal_detailcard">
+                    <p id="animal-bio">LOADING...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const animals = {
+            "black-bear": {
+                name: "ASIAN BLACK BEAR",
+                bio: "Asian Black Bear is one of the most dangerous predators found on Rook Island in Far Cry 3. It is easily recognized by its thick black fur and distinctive white marking on its chest. These bears are usually found alone in caves, near rivers, or deep within the jungle, where they spend much of their time searching for food such as fruits, grass, herbs, and occasionally meat. Despite their intimidating appearance, they generally avoid attacking humans unless they are provoked or cornered. However, once threatened, they can become extremely aggressive and use their powerful bodies and strong attacks to overwhelm their enemies. Their thick hide makes them difficult to kill, even with firearms. Bears can also be lured using deer carcasses, and their skins can be collected and used for crafting equipment.",    
+                image: "asian_black_bear.jpg"
+            },
+            "tapir": {
+                name: "TAPIR",
+                bio: "Tapirs are massive creatures and can weigh up to 1,500 pounds. The distinctive trunks protruding from the snout of the animal are used for communication and a snorkel. Tapirs are semi-aquatic and spend much of their time in the water. Their stout body shape makes them difficult targets for crocodiles, with whom they share the rivers with, Their hide can be used when crafting items.",
+                image: "tapir.jpg"
+            },
+            "bop": {
+                name: "BIRD OF PARADISE",
+                bio: "The Bird of Paradise is a colorful bird species found throughout the North and South Islands in Far Cry 3. These birds are easily recognized by their bright and distinctive plumage, with several different color variations found across the island. They are often seen roaming in small flocks of around three, usually singing among the grass before quickly flying away when disturbed. The Rakyat people highly value these birds, and some keep one or two as pets as a sign of wealth and status. Their colorful feathers are also prized by collectors around the world, while less colorful varieties are considered less valuable. Despite their beautiful appearance, Bird of Paradise are fragile animals with very low health and can be killed with a single shot from any weapon.",
+                image: "bird_of_paradise.jpg"
+            },
+            "black-eagle": {
+                name: "BLACK EAGLE",
+                bio: "The Black Eagle is a rare bird found exclusively on South Rook Island in Far Cry 3. It is a black-feathered bird of prey that is highly aggressive and known for attacking people and other animals in its vicinity. Its presence is usually announced by a loud screech before it swoops down and grabs people riding hang gliders with its sharp talons. The Black Eagle is revered by the Rakyat people and is considered a special bird on the island. Unlike most other animals, it cannot be killed through normal hunting methods, making it a unique encounter in the game. The only known way to kill it is by steering a hang glider directly into the bird, causing both to crash.",
+                image: "black_eagle.jpg"
+            },
+            "boar": {
+                name: "BOAR",
+                bio: "The Boar is a common animal found on Rook Island in Far Cry 3. It can be easily distinguished from regular pigs by its long, visible tusks and darker brown skin. Boars usually roam through woodlands and open plains, where they can often be found in groups. They generally try to avoid humans and will flee when approached, but they can become aggressive and attack when they feel threatened. When provoked, they charge at their targets using their tusks, making them potentially dangerous despite their size. Boars are also an important source of food for the inhabitants of Rook Island and can be used as bait to attract leopards. Their hides can be collected after hunting and used to craft various equipment, including the Simple Rucksack and Simple Ammo Pouch.",
+                image: "boar_fc3.jpg"
+            },
+            "buffalo": {
+                name: "BUFFALO",
+                bio: "Buffalo is a large and powerful animal found near water on Rook Island in Far Cry 3. They are usually seen roaming in herds and are generally peaceful, often ignoring humans unless they are disturbed or approached too closely. However, when provoked, buffaloes can become extremely aggressive and charge at their targets with great force, making them difficult to escape from. Their tough bodies allow them to withstand significant damage, so powerful weapons are required to take them down. Buffaloes are also hunted by predators, particularly Sumatran Tigers, and their corpses can be used as bait to lure tigers. Their hides can be collected and used for crafting equipment, including the Rugged Ammunition Pouch, which requires two buffalo hides.",
+                image: "buffalo_fc3.jpg"
+            },
+            "bull-shark": {
+                name: "BULL SHARK",
+                bio: "The bull shark in Far Cry 3 is a large and dangerous marine predator found in the tropical waters surrounding the Rook Islands. It has a powerful body, gray skin, a broad head, and sharp teeth that make it an effective hunter. Bull sharks usually swim underwater and can be difficult to notice when players explore the ocean. They are aggressive predators that may attack when approached too closely, making underwater exploration more dangerous. Players can hunt bull sharks to collect their skins, which can be used to craft equipment and upgrade carrying capacity.",
+                image: "bullshark_fc3.jpg"
+            },
+            "cassowary": {
+                name: "CASSOWARY",
+                bio: "Cassowaries is a vicious flightless bird found on the Rook Islands in Far Cry 3. These territorial animals are often seen roaming in groups, and they can become aggressive when someone enters their territory. When threatened, a Cassowary will slowly approach its target before launching an attack if the intruder gets too close or refuses to leave. It attacks using its sharp talons and, less frequently, its hard crest to ram its opponent. Cassowaries are surprisingly dangerous in groups, as they usually travel in flocks of around ten to twelve individuals. They are also quite durable and can withstand several hits before going down. Their loud calls make them relatively easy to locate across the islands, especially when hunting them. Their hide can be collected after being killed and used as a crafting material for various equipment upgrades.",
+                image: "cassowary_fc3.jpg"
+            },
+            "chicken": {
+                name: "CHICKEN",
+                bio: "Chickens are harmless birds commonly found throughout the Rook Islands in Far Cry 3. They are first encountered in Amanaki Village, where the villagers keep them in pens as pets and as a source of food. Later in the game, they can also be found around certain outposts, abandoned houses, and farms. These birds are easily frightened by the presence of humans, large animals, and vehicles, causing them to run away when approached. Although they cannot be skinned or looted, chickens can serve as an unexpected distraction for predators such as Rabid Dogs and Komodo Dragons, which will attempt to catch them instead of attacking Jason Brody.",
+                image: "chicken_fc3.jpg"
+            },
+            "crab": {
+                name: "CRAB",
+                bio: "Crabs are small creatures found in Far Cry 3, mainly seen wandering along the beaches of the Rook Islands. Due to their small size, they can be difficult to spot while exploring the coastline. Jason Brody can kill these creatures to unlock an entry in the Survival Guide, although they cannot be skinned or used for crafting. Crabs can sometimes be found near dead bodies, particularly around shipwrecked boats and containers, where they appear to play a similar role to vultures as scavengers. Despite their minor presence in the game, they are included in the wildlife section of the Survival Guide, which warns against eating them because raw shellfish can be dangerous to consume.",
+                image: "crab_fc3.jpg"
+            },
+            "crocodile": {
+                name: "CROCODILE",
+                bio: "The crocodile in Far Cry 3 is a dangerous reptile that can be found in rivers, swamps, and shallow waters around the Rook Islands. It is a powerful predator with tough skin, sharp teeth, and a strong jaw that allows it to attack unsuspecting prey. Crocodiles can be extremely aggressive when the player gets too close, making them a serious threat during exploration. They often remain hidden beneath the water before suddenly attacking their targets. Their presence adds danger and excitement to the tropical environment of the game.",
+                image: "crocodile_fc3.jpg"
+            },
+            "crow": {
+                name: "CROW",
+                bio: "Crow is a small black bird found on the Rook Islands in Far Cry 3. It is easily frightened and will fly away when someone gets too close, although it usually does not fly very far. The Rakyat believe that crows are a sign of bad luck. Crows can also be hunted for their feathers, which can be collected and sold for a small amount of money.",
+                image: "crow_fc3.jpg"
+            },
+            "deer": {
+                name: "DEER",
+                bio: "Deer is a peaceful animal found throughout the Rook Islands in Far Cry 3. They usually roam around in groups and can be spotted in forests and open areas. Deer are easily frightened and will run away as soon as they notice the player, predators, or nearby vehicles. To hunt them successfully, players can crouch and move quietly to avoid being detected. Their hides can be collected and used to craft various equipment upgrades. Deer can also serve as bait for Asian Black Bears, making them useful when hunting other animals on the island. Although they do not attack the player, their speed and tendency to flee can make them difficult to hunt.",
+                image: "deer_fc3.jpg"
+            },
+            "dingo": {
+                name: "DINGO",
+                bio: "Dingo / Canidae is a wild dog found in the woodlands and plains of the Rook Islands in Far Cry 3. They usually travel in packs and can be dangerous when provoked. Dingoes are generally curious and may watch Jason from a distance without attacking him, but they can become aggressive if he threatens them or stays in their territory for too long. They are fast and agile, which makes them difficult to hit when they move around during combat. Dingoes also feed on dead animals and can be attracted by pig carcasses. Like other animals in the game, they can be hunted for their pelts, which are used to craft equipment upgrades such as the Heavy Duty Rucksack and the Rugged Rocket Pack.",
+                image: "dingo_fc3.jpg"
+            },
+            "galapagos-tortoise": {
+                name: "GALAPAGOS TORTOISE",
+                bio: "Galapagos Tortoise is a rare herbivorous animal featured in Far Cry 3. It is one of the largest tortoise species in the world, known for its bulky body, short legs, slow movements, and hard dark colored shell that provides excellent protection against predators and most firearms. These creatures are generally peaceful and passive, showing no aggression toward the player even when provoked. When frightened or threatened, they quickly retreat into their shells and remain hidden until the danger has passed, before continuing along their original path. They are usually found in small groups of two or three in areas where their dark shells blend into the surroundings, making them difficult to spot. Unlike most animals on Rook Island, the Galapagos Tortoise has no specific marked hunting location, although it can sometimes be found near Cassowary and Komodo Dragon hunting grounds.",
+                image: "galapagos_tortoise_fc3.jpg"
+            },
+            "goat": {
+                name: "GOAT",
+                bio: "Goat is a common animal found on the Rook Islands in Far Cry 3. It is a peaceful and easily frightened creature that usually lives in small herds around the jungle and grassy areas. Goats have different fur colors, with white and dark fur being the most common variations. They tend to wander around while grazing on grass, but will quickly run away when they sense danger, making them somewhat difficult to hunt. Their hides are valuable resources that can be used to craft various equipment upgrades, including weapon holsters, grenade pouches, mine pouches, and arrow quivers. Goats are also an important source of food for the islanders, although they are frequently hunted by predators such as leopards and Komodo dragons. Their carcasses can also be used as bait to attract Komodo dragons, making them useful animals for both survival and hunting activities.",
+                image: "goat_fc3.jpg"
+            },
+            "gws": {
+                name: "GREAT WHITE SHARKS",
+                bio: "The Great White Shark is a powerful marine predator mentioned in Far Cry 3 as one of the most feared animals around Rook Island. According to the Survival Guide, it may be considered the alpha predator of the ocean, although it is officially believed to have little interest in attacking humans. However, the people living on Rook Island have witnessed evidence that suggests otherwise, making its presence a frightening thought for anyone exploring the surrounding waters. Despite being featured in the game guide and promotional material, the Great White Shark was ultimately cut from the final game and never officially implemented as a regular animal.",
+                image: "greatwhiteshark_fc3.jpg"
+            },
+            "hyena": {
+                name: "HYENA",
+                bio: "Hyena is an animal that was originally planned to appear in Far Cry 3, but it was removed before the games official release. According to the Survival Guide, the hyena population on Rook Island has reached record numbers because most people are too busy fighting and killing each other to pay attention to the wildlife. Although the animal is not available in the final version of the game, its inclusion in the Survival Guide and the existence of its character model suggest that it was removed relatively late during development. The hyena would have added more variety to the islands wildlife and made the environment feel more alive.",
+                image: "hyena_fc3.jpg"
+            },
+            "jellyfish": {
+                name: "JELLYFISH",
+                bio: "Jellyfish are small marine animals found in the coastal waters surrounding the Rook Islands in Far Cry 3. They usually float in groups of two or three and can be seen in different color variations, including white, blue, and yellowish orange. Although they appear harmless while drifting through the water, jellyfish can sting Jason Brody when he swims too close to them, causing a small amount of damage that becomes more dangerous at higher difficulty levels. They cannot normally be killed or harvested, making them different from many other animals in the game. Their presence can also serve as a warning sign of nearby bull sharks, as both species inhabit similar depths in the ocean.",
+                image: "jellyfish_fc3.jpg"
+            },
+            "komodo": {
+                name: "KOMODO DRAGON",
+                bio: "Komodo Dragons are large predatory lizards found across the Rook Islands in Far Cry 3, usually inhabiting open plains, grassy areas, and locations near beaches. They have brown-grey or brown-green scales and are known for their aggressive behavior, distinctive hissing sounds, and ability to move quickly through dense vegetation. Although they may appear passive at first, they can suddenly attack Jason Brody by grabbing one of his limbs and biting him, making them dangerous opponents when encountered at close range. They often hunt other animals, including deer and goats, and can also be found inside bamboo cages at enemy outposts. Komodo Dragons are surprisingly resilient and can withstand a considerable amount of gunfire, making powerful weapons such as shotguns effective against them. Their skins can be collected and used for crafting equipment upgrades, while a rare variant known as the Blood Komodo can only be hunted during a specific Path of the Hunter mission.",
+                image: "komododragon_fc3.jpg"
+            },
+            "leopard": {
+                name: "LEOPARD",
+                bio: "Leopards are dangerous predators found throughout the Rook Islands in Far Cry 3, usually inhabiting wooded areas, mountains, and regions with dense vegetation. These large felines are known for their spotted coats, incredible speed, and ability to remain hidden while stalking their prey. They are aggressive hunters that attack humans and other animals on sight, often approaching quietly before charging at high speed. Their stealth and unpredictable movements make them difficult to detect, especially when exploring forests or tall grass. When hunting, leopards can be lured using deer carcasses, and their skins can be collected to craft equipment upgrades, including an extended medical syringe kit and a sturdy explosives pouch. Although they are dangerous at close range, leopards have relatively low durability compared to larger predators, making accurate rifle shots or automatic weapons effective ways to take them down.",
+                image: "leopard_fc3.jpg"
+            },
+            "macaque": {
+                name: "MACAQUE",
+                bio: "Macaques are passive wild animals found in Far Cry 3, primarily on Rook Island. They can first be encountered in Amanaki Village, where some are kept as pets and cannot normally be killed because Jason Brody automatically holsters his weapons in the village. Other macaques can be encountered during the story mission Down in the Docks, where players have an opportunity to kill one and unlock its entry in the Survival Guide. Macaques generally live in the jungle and will flee when approached by the player. They also appear in the Monkey Business preorder DLC, where Hurk uses them as living bombs.",
+                image: "macaque_fc3.jpg"
+            },
+            "manta-ray": {
+                name: "MANTA RAY",
+                bio: "Manta Ray is a wild marine animal found in the deep sea surrounding the Rook Islands in Far Cry 3. Despite its large size and impressive appearance, this sea creature poses no threat to humans and peacefully swims through the ocean. Manta rays cannot be hunted for their skin, making them useless for crafting purposes. However, players can shoot them from the shore to add information about the animal to the Survival Guide. Although they offer no practical benefits, manta rays contribute to the diversity of marine wildlife and enhance the natural atmosphere of the tropical environment in Far Cry 3.",
+                image: "manta_ray_fc3.jpg"
+            },
+            "moray": {
+                name: "MORAY EEL",
+                bio: "Moray Eel is a rare aquatic predator found in Far Cry 3, inhabiting coral reefs and areas near the ocean floor around the Rook Islands. These large, elongated creatures are dangerous to Jason Brody because they can ambush him when he swims near their hiding places. Unlike ordinary fish, Moray Eels attack by grabbing their prey, wrapping their bodies around it, and squeezing tightly while delivering repeated bites. They can also drag their victims underwater and drown them instead of simply biting them. Their hunting behavior is similar to that of crocodiles and snakes, as they wait for unsuspecting prey before launching a sudden attack. Killing a Moray Eel unlocks its entry in the Survival Guide, but its body cannot be skinned.",
+                image: "moray_eel_fc3.jpg"
+            },
+            "perch": {
+                name: "PERCH",
+                bio: "Perch is a freshwater fish found in Far Cry 3 and is a staple in the cuisine of Rook Island. It has a spiky anal fin, which is humorously mentioned in the Survival Guide. Although it does not appear in the Survival Guide as an animal entry, it can be found in the open world among other river fish.",
+                image: "perch_fc3.jpg"
+            },
+            "pig": {
+                name: "PIG",
+                bio: "Pigs are animals found on the Rook Islands in Far Cry 3. They are relatively easy to kill compared to boars and provide Pig Hide, which can be used to craft various items. Pigs are weaker than boars and can be distinguished by their slightly smaller size, reddish or pink skin, and smaller visible external tusks. Unlike boars, pigs are not aggressive when attacked and will always attempt to flee rather than fight back.",
+                image: "pig_fc3.jpg"
+            },
+            "rabid-dog": {
+                name: "RABID DOG",
+                bio: "Rabid Dogs are diseased feral canines found throughout the Rook Islands in Far Cry 3. They usually inhabit scrubland and areas near human settlements, and can be distinguished from dingoes by their mangy appearance, damaged fur, and numerous sores and wounds covering their bodies. These animals are highly aggressive and will attack almost anything that moves, making them dangerous opponents, especially when hunting in packs of three to five. They often hunt other animals, including goats, deer, pigs, and buffalo. When encountered, Rabid Dogs approach while growling and howling before charging to attack, so players should use powerful weapons to eliminate them quickly. Their skins can be collected and used for crafting equipment upgrades, including the Simple Fuel Sling and the Rugged Syringe Kit.",
+                image: "rabiddog_fc3.jpg"
+            },
+            "river-fish": {
+                name: "RIVER FISH",
+                bio: "River Fish is a wild animal in Far Cry 3 that resembles a catfish and lives in rivers and freshwater areas across Rook Island. These fish are harmless and feed on other fish and aquatic plants. They can be found in large numbers in shallow water near the small islands northeast of the Amanaki Town outpost, and one can also be encountered in an underground pool with a crocodile during the Delivery Service side mission. River Fish cannot be skinned or looted, and killing them only unlocks their entry in the Survival Guide.",
+                image: "riverfish_fc3.jpg"
+            },
+            "sea-turtle": {
+                name: "SEA TURTLE",
+                bio: "Sea Turtle is a wild animal in Far Cry 3 that inhabits the ocean surrounding Rook Island. These marine reptiles can be found resting on beaches or swimming in the sea, with coral reefs serving as popular locations where they can be spotted. Sea turtles feed on aquatic plants and are part of the diverse wildlife found throughout the islands. According to the Survival Guide, local hunters hunt sea turtles for their meat and consider their eggs a delicacy.",
+                image: "seaturtle_fc3.jpg"
+            },
+            "seagull": {
+                name: "SEAGULL",
+                bio: "Seagulls are small birds found in Far Cry 3, usually appearing in small groups along the beaches and over the sea surrounding the Rook Islands. They are fast and easily frightened, often flying away when Jason Brody gets too close to them. Due to their small size and quick movements, they can be difficult to shoot. Unlike many other animals in the game, seagulls cannot be skinned, making them useless for crafting. They can also appear as targets in certain shooting practice missions. Although they are mostly harmless and do not pose a threat to the player, seagulls add more life to the tropical environment of the islands. Interestingly, killing a seagull for the first time unlocks a unique Survival Guide entry that contains a mysterious description possibly connected to a Japanese soldier from World War II.",
+                image: "seagull_fc3.jpg"
+            },
+            "snake": {
+                name: "SNAKE",
+                bio: "Snakes are small reptiles found throughout Rook Island in Far Cry 3, often hiding in tall grass, ruins, and other areas where they can easily go unnoticed. They are difficult to spot because of their size and ability to blend into their surroundings, but they usually make rattling and hissing sounds when Jason Brody gets close to them. If the player approaches too closely, a snake will bite and briefly affect the players vision and movement. Despite their ability to surprise the player, snakes are not particularly difficult to kill, as a single bullet or a slash with a machete is enough to take them down. However, they cannot be skinned or looted, making them useless for crafting. According to the Survival Guide, the native people of Rook Island consider snakes unclean and regard eating them as taboo. Their venom is also said to have been used by the CIA during the 1950s to extract secrets from Russian scientists.",
+                image: "snake_fc3.jpg"
+            },
+            "tiger": {
+                name: "SUMATRAN TIGER",
+                bio: "Sumatran Tigers are powerful predatory animals found throughout Rook Island in Far Cry 3. They are highly aggressive and are considered among the most dangerous land predators in the game, second only to Asian Black Bears. These large felines are exceptionally fast and can be difficult to detect when moving through the jungle or tall grass, making them a serious threat to Jason Brody and other animals on the island. They are often seen hunting other wildlife, particularly buffaloes, and will quickly attack anything they consider prey. Due to their strength and durability, taking down a Sumatran Tiger requires a powerful weapon, with shotguns and fully automatic firearms being effective choices. Players can also use buffalo corpses as bait to lure them into a suitable hunting area. Once killed, their skins can be collected and used to craft equipment upgrades. Interestingly, despite being based on real Sumatran Tigers, the tigers in the game cannot swim and will drown if they fall into deep water.",
+                image: "sumatrantiger_fc3.jpg"
+            },
+            "vulture": {
+                name: "VULTURE",
+                bio: "Vultures are scavenging birds commonly found across Rook Island in Far Cry 3. They are often seen flying in groups of three or four, circling above the island while searching for dead animals or human remains to feed on. These birds are harmless to Jason and will usually fly away when they feel threatened or when he approaches too closely. Vultures can be found around areas where fresh or decaying bodies are present, making them useful indicators of nearby remains that may contain loot. Although they spend much of their time soaring through the sky, they can also land on the ground to feed, making them easier to hunt. Their bodies can be skinned after being killed, and their skins can be sold at stores for money, although they are not used for crafting equipment.",
+                image: "vulture_fc3.jpg"
+            },
+            "blackpanther": {
+                name: "BLACK PANTHER",
+                bio: "Black Panther is a rare and dangerous predator found on the Rook Islands in Far Cry 3. It is a black colored variant of the leopard, with dark fur that helps it blend into the jungle vegetation, making it difficult to spot, especially at night. Compared to ordinary leopards, the Black Panther is more aggressive, stronger, and harder to kill, making it a serious threat to anyone who enters its territory. It appears exclusively during the Path of the Hunter side mission, which becomes available after liberating the Orphan Point outpost. The hunt requires Jason Brody to use a recurve bow and regular arrows to take down this elusive animal. Once killed and skinned, its leather can be used to craft the Extended Syringe Kit, allowing the player to carry more syringes.",
+                image: "blackpanther_fc3.jpg"
+            },
+            "asian-tapir": {
+                name: "WHITE BELLY TAPIR",
+                bio: "White Belly Tapir / Asian Tapir is a rare animal found on the Rook Islands in Far Cry 3. It resembles an ordinary tapir, with a sturdy body, short legs, and a distinctive snout, but its most noticeable feature is the large white patch covering the rear half of its body and belly. Unlike dangerous predators, the White Belly Tapir is a peaceful herbivore that prefers to flee when it senses danger rather than fight back. It can be found among a herd of ordinary tapirs near the Rust Yard outpost and is featured in a special Path of the Hunter mission. Although it is not aggressive, the animal is easily startled and can run away quickly when approached, making it necessary for Jason Brody to track it carefully and use a Recurve Bow to complete the hunt. Once killed and skinned, its unique hide can be used to craft the Extended Munitions Pouch, allowing the player to carry more ammunition.",
+                image: "white_belly_tapir.jpg"
+            }
+        };
+
+        function toggleSidebar () {
+            const sidebar = document.getElementById('sidebarMenu');
+            const overlay = document.getElementById('sidebarOverlay');
+
+            if (sidebar) sidebar.classList.toggle('active');
+            if (overlay) overlay.classList.toggle('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            requestAnimationFrame(() => {
+                document.body.classList.add('page-loaded');
+            });
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const animalId = urlParams.get('id');
+
+            const listSection = document.getElementById('listSection');
+            const animalSection = document.getElementById('animalSection');
+
+            if (animalId){
+                if (listSection) listSection.style.display = 'none';
+                if (animalSection) animalSection.style.display = 'flex';
+
+                if (animals[animalId]){
+                    const data = animals[animalId];
+                    document.getElementById('animal-name').textContent = data.name;
+                    document.getElementById('animal-bio').textContent = data.bio;
+                    document.getElementById('animal-img').src = data.image || '';
+                    animalSection.className = 'detail-animal animal-' + animalId;
+                } else {
+                    document.getElementById('animal-name').textContent = "NOT FOUND";
+                    document.getElementById('animal-bio').textContent = "Animal detail is not available";
+                }
+            } else {
+                if (animalSection) animalSection.style.display = 'none';
+                if (listSection) listSection.style.display = 'block';
+            }
+
+            const links = document.querySelectorAll('a');
+            links.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const targetUrl = link.getAttribute('href');
+
+                    if (targetUrl && targetUrl !== '#' && !targetUrl.startsWith('javascript:')) {
+                        e.preventDefault();
+
+                        document.body.classList.remove('page-loaded');
+                        document.body.classList.add('page-fading-out');
+
+                        setTimeout(() => {
+                            window.location.href = targetUrl;
+                        }, 200);
+                    }
+                });
+            });
+        });
+    </script>
+
+    <div class="panel-chara" id="listSection">
+        <h3 class="chara-title">LIST ANIMALS</h3>
+        <div class="chara-list">
+             <a href="fc3_animals.html?id=black-bear" class="chara-item">Asian Black Bear</a>
+             <a href="fc3_animals.html?id=asian-tapir" class="chara-item">Asian Tapir</a>
+             <a href="fc3_animals.html?id=bop" class="chara-item">Bird of Paradise</a>
+             <a href="fc3_animals.html?id=black-eagle" class="chara-item">Black Eagle</a>
+             <a href="fc3_animals.html?id=boar" class="chara-item">Boar</a>
+             <a href="fc3_animals.html?id=buffalo" class="chara-item">Buffalo</a>
+             <a href="fc3_animals.html?id=bull-shark" class="chara-item">Bull Shark</a>
+             <a href="fc3_animals.html?id=cassowary" class="chara-item">Cassowary</a>
+             <a href="fc3_animals.html?id=chicken" class="chara-item">Chicken</a>
+             <a href="fc3_animals.html?id=crab" class="chara-item">Crab</a>
+             <a href="fc3_animals.html?id=crocodile" class="chara-item">Crocodile</a>
+             <a href="fc3_animals.html?id=crow" class="chara-item">Crow</a>
+             <a href="fc3_animals.html?id=deer" class="chara-item">Deer</a>
+             <a href="fc3_animals.html?id=dingo" class="chara-item">Dingo</a>
+             <a href="fc3_animals.html?id=galapagos-tortoise" class="chara-item">Galapagos Tortoise</a>
+             <a href="fc3_animals.html?id=goat" class="chara-item">Goat</a>
+             <a href="fc3_animals.html?id=gws" class="chara-item">Great White Shark</a>
+             <a href="fc3_animals.html?id=hyena" class="chara-item">Hyena</a>
+             <a href="fc3_animals.html?id=jellyfish" class="chara-item">Jellyfish</a>
+             <a href="fc3_animals.html?id=komodo" class="chara-item">Komodo Dragon</a>
+             <a href="fc3_animals.html?id=leopard" class="chara-item">Leopard</a>
+             <a href="fc3_animals.html?id=macaque" class="chara-item">Macaque</a>
+             <a href="fc3_animals.html?id=manta-ray" class="chara-item">Manta Ray</a>
+             <a href="fc3_animals.html?id=moray" class="chara-item">Moray Eel</a>
+             <a href="fc3_animals.html?id=perch" class="chara-item">Perch</a>
+             <a href="fc3_animals.html?id=pig" class="chara-item">Pig</a>
+             <a href="fc3_animals.html?id=rabid-dog" class="chara-item">Rabid Dog</a>
+             <a href="fc3_animals.html?id=river-fish" class="chara-item">River Fish</a>
+             <a href="fc3_animals.html?id=sea-turtle" class="chara-item">Sea Turtle</a>
+             <a href="fc3_animals.html?id=seagull" class="chara-item">Seagull</a>
+             <a href="fc3_animals.html?id=snake" class="chara-item">Snake</a>
+             <a href="fc3_animals.html?id=tiger" class="chara-item">Sumatran Tiger</a>
+              <a href="fc3_animals.html?id=tapir" class="chara-item">Tapir</a>
+             <a href="fc3_animals.html?id=vulture" class="chara-item">Vulture</a>
+             <a href="fc3_animals.html?id=blackpanther" class="chara-item">Black Panther</a>
+        </div>
+    </div>
+</body>
+</html>

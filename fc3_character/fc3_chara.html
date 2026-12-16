@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Characters</title>
+    <link rel="stylesheet" href="../farcry3_mywiki.css">
+    <link rel="stylesheet" href="fc3_chara_detail.css">
+<style>
+     body {
+            background-image: url(../fc3_background2.jpg);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: scroll; /* fix bug scroll on mobile */
+        }
+</style>
+</head>
+<body>
+    <header class="fc3-navbar">
+    <div class="nav-left">
+        <button class="chara-mbtn" onclick="toggleSidebar()">☰</button>
+        <a href="../farcry3_mywiki.html" class="nav-logo-link" aria-label="Home">
+            <div class="nav-logo">
+                <img src="../fc3_logo.png" alt="Far Cry 3">
+            </div>
+        </a>
+        <span class="nav-title">MyWiki by Izaz</span>
+    </div>
+</header>
+
+        <nav class="nav-sidebar" id="sidebarMenu">
+            <a href="../farcry3_mywiki.html">HOME</a>
+            <a href="fc3_chara.html">CHARACTERS</a>
+            <a href="../fc3_map_revisi/fc3_map.html">MAPS</a>
+            <a href="../fc3_animals/fc3_animals.html">ANIMALS</a>
+            <a href="../fc3_weapons/fc3_weapons.html">WEAPONS</a>
+        </nav>
+
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- detail character section -->    
+    <main class="detail-chara" id="charaSection" style="display:none">
+        <a href="fc3_chara.html" class="back-btn">← BACK TO LIST</a>
+            
+        <div class="chara-content">
+            <div class="chara-portrait">
+                <img id="chara-img" src="" alt="Character Image">
+            </div>
+
+            <div class="chara-wrapper">
+                <h1 id="chara-name" class="chara_card_title">LOADING</h1>
+                <div class="chara_detailcard">
+                    <p id="chara-bio">LOADING...</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const characters = {
+            "jason": {
+                name: "JASON BRODY",
+                bio: "Jason Brody is an American male protagonist born in 1987 in Los Angeles, California, and the middle child of three siblings alongside his older brother Grant Brody and younger brother Riley Brody. Prior to the events of Far Cry 3 (2012), he was a former college athlete and extreme sports enthusiast (enjoying skydiving, parasailing, mountain climbing, and snowboarding) in a relationship with Liza Snow. His life changed dramatically in 2012 when a skydiving trip to the Rook Islands ended with him and his friends captured by pirates led by Vaas Montenegro; after being rescued by Rakyat member Dennis Rogers, Jason fights to save his brothers, girlfriend, and friends while developing survival and combat skills as well as *tatau* abilities amidst pivotal choices that shape his fate and the islands' future (with a later appearance as a secondary antagonist in the *Vaas: Insanity* DLC for *Far Cry 6*).",    
+                image: "jason_brody.jpg"
+            },
+            "vaas": {
+                name: "VAAS MONTENEGRO",
+                bio:  "Vaas Montenegro is the secondary antagonist of Far Cry 3, serving as the archenemy of Jason Brody and Dennis Rogers while also appearing as the main key art character in promotional materials. Operating as a pirate gang boss and leader, second-in-command to Hoyt Volker, and a drug and human trafficker on the Rook Islands, he uses psychological manipulation, tactical intelligence, charisma, and brutality against his captives and the Rakyat. After capturing Jason Brody and his friends and killing Grant Brody, Vaas clashes repeatedly with Jason across the islands before meeting his apparent death in a confrontation with him in Far Cry 3. He later returns as the playable protagonist in the Far Cry 6 downloadable content Vaas: Insanity, where players navigate through his mind, and makes cameo appearances in Far Cry 6 and its The Vanishing expansion.",
+                image: "vaas.jpg"
+            },
+            "hoyt": {
+                name: "HOYT VOLKER",
+                bio: "Hoyt Volker is the main antagonist of Far Cry 3, serving as a tyrannical crime lord and the leader of the Privateers on the Rook Islands. Born in Johannesburg, South Africa, he runs a vast slave and drug trafficking ring across the South Pacific, acts as boss and supplier to Vaas Montenegro and his pirates, and is considered by Dennis Rogers to be the root source of evil behind the turmoil on the islands. Using intimidation, manipulation, and ruthless violence against captives, locals, and even his own subordinates, Hoyt captures Riley Brody and clashes directly with Jason Brody before facing his downfall at Jason's hands.",
+                image: "hoyt.jpg"
+            },
+            "buck": {
+                name: "BUCK HUGHES",
+                bio: "Bambi 'Buck' Hughes is an antagonist in Far Cry 3 who was born in Melbourne, Australia in 1969, joined the Australian Defense Force in his early 20s before being dismissed over sadistic tendencies and a fixation on brutality, and later traveled across the South Pacific doing contract work while becoming a professional hitman under Hoyt Volker. On the Rook Islands, he buys Keith Ramsey from Hoyt and holds him captive, manipulating Jason Brody into retrieving an item in exchange for Keith before turning on Jason and being killed by him in 2012.",
+                image: "buck_hughes.jpg"
+            },
+            "citra": {
+                name: "CITRA TALUGMAI",
+                bio: "Citra Talugmai is a main character in Far Cry 3 born in 1983 on the Rook Islands, serving as the respected leader of the Rakyat who is revered by her people as a warrior goddess while opposing Vaas Montenegro, Hoyt Volker, and their forces. Although she initially appears as an ally who guides and aids Jason Brody on his path as a warrior and shares a romantic connection with him, her traditional beliefs, enigmatic methods, and shifting loyalties lead to pivotal endgame outcomes determined by the player in which she either is fatally stabbed by Dennis Rogers or kills Jason after he chooses to slay his friends.",
+                image: "citra_talugmai.jpg"
+            },
+             "dennis": {
+                name: "DENNIS ROGERS",
+                bio: "Dennis Rogers is a main character in Far Cry 3 who was born and raised in Liberia, later immigrated to the United States for ten years before returning to Liberia, and eventually became a dedicated member and guide of the Rakyat tribe in Amanaki Village on the Rook Islands. Rescuing Jason Brody after his escape from Vaas Montenegro and introducing him to the Rakyat way of life, radio towers, and Citra Talugmai, Dennis acts as Jason's mentor on the path of a warrior while harboring deep devotion to Citra and opposition to Hoyt Volker. As Jason grows closer to Citra and takes on a central role among the Rakyat, Dennis experiences growing jealousy and tension before the story's climax, where his actions depend on the player's endgame choice.",
+                image: "dennis_roggers.jpg"
+            },
+            "willis": {
+                name: "WILLIS HUNTLEY",
+                bio: "Willis Huntley is an ally and CIA operative in Far Cry 3 who provides Jason Brody with information about the Rook Islands and its inhabitants after Jason escapes the island, while having previously taken part in CIA operations in Iran, Iraq, and Somalia and being described as confident, fearless, calculating, and loyal despite being scarred by recent events. After losing contact with his team during a reconnaissance mission on Hoyt Volker's Southern Island, Willis works with Jason and offers him a ride there when departing the islands, before later returning as a minor antagonist in Far Cry 4 and a quest giver in a Far Cry 5 side mission.",
+                image: "willis_huntley.jpg"
+            },
+            "sam": {
+                name: "SAM BECKER",
+                bio: "Sam Becker is a CIA undercover agent and key ally in Far Cry 3 who operates on the Southern Island of the Rook Islands by posing as a high-ranking member of Hoyt Volker's Privateers after being sent into the region through Willis Huntley. Born in Texas while his father, a Navy SEAL, was stationed there before growing up in Germany, Sam speaks with a German accent and helps Jason Brody infiltrate the Privateers, locate Riley Brody, and sabotage Hoyt's operations. Known for his combat skills, charisma, and enthusiastic intensity in battle, Sam assists Jason in trying to assassinate Hoyt during a high-stakes poker game, only for Hoyt to discover their plot and fatally stab Sam in the neck.",
+                image: "sam_becker.jpg"
+            },
+            "liza": {
+                name: "LIZA SNOW",
+                bio: "Liza Snow is a main character and ally in Far Cry 3 who serves as Jason Brody's girlfriend and is captured along with their friends by Vaas Montenegro's pirates on the Rook Islands. Raised as an only child in a dysfunctional household, she grew into a responsible, smart, and caring young woman who attended the University of California, Los Angeles (UCLA), served as student council president, and pursued acting with hopes of becoming a Hollywood star. Although initially drawn to Grant Brody's calm self-possession, she fell in love with Jason and later tries to help him cope with the violence and changes he experiences on the island while escaping captivity, driving during their getaway in Island Port Hotel, and ultimately having her fate tied to the player's final ending choice.",
+                image: "liza_snow.jpg"
+            },
+            "riley": {
+                name: "RILEY BRODY",
+                bio: "Riley Brody is an American ally in Far Cry 3 who serves as the 21-year-old younger brother of Jason and Grant Brody and works as a novice pilot in training. Born in Los Angeles, California, in 1991, he earned his pilot's licence shortly before the events of the game, though Jason was unable to attend his ceremony. Captured and held prisoner by Hoyt Volker on the Rook Islands, Riley helps Jason during the campaign after being rescued and later faces a fate determined by the player's final ending choice: he is killed alongside his friends if Jason chooses to join Citra, or survives and escapes the Rook Islands with Jason by boat if Jason chooses to save his friends.",
+                image: "riley_brody.jpg"
+            },
+            "daisy": {
+                name: "DAISY LEE",
+                bio: "Daisy Lee is a 26 year old American ally in Far Cry 3 who serves as Grant Brody's girlfriend and a professional swimmer. Raised in Maine around boats before attending school in Los Angeles, she escapes a pirate convoy on the Rook Islands and is rescued and treated by Dr. Alec Earnhardt. After learning of Grant's death from Jason Brody, Daisy helps care for the rescued survivors and takes the lead in repairing a boat in the cave beneath Earnhardt's home so they can escape, facing a fate tied to the player's final ending choice where she is killed if Jason joins Citra or leaves the Rook Islands by boat with her friends if Jason chooses to save them.",
+                image: "daisy_lee.jpg"
+            },
+            "oliver": {
+                name: "OLIVER CARSWELL",
+                bio: "Oliver Joshua Carswell is a 23 year old American ally in Far Cry 3 who is a close friend of Jason Brody and comes from a wealthy family headed by a venture capitalist father. Born in the United States around 1989, he feels closer to his friends than to his frequently traveling parents and is known for his past drug arrests as well as his enthusiasm for drugs. Captured on the Rook Islands and later rescued by Jason during the mission Saving Oliver, he helps fight off pirates and eventually agrees to tell Jason's mother about the Brody brothers when Jason decides to stay behind, facing a fate tied to the player's final ending choice where he is killed if Jason chooses to join Citra or escapes the Rook Islands by boat with his friends if Jason chooses to save them.",
+                image: "oliver_carswell.jpg"
+            },
+            "keith": {
+                name: "KEITH RAMSEY",
+                bio: "Keith Ramsey is a 24 year old American ally in Far Cry 3 who serves as a close friend of Jason Brody and a successful investment banker. Born in the United States in 1988, he belonged to the DKC fraternity in college before starting his career in finance, and joined his friends on a trip to Asia after feeling worn down by his demanding job. Captured on the Rook Islands and sold to Buck Hughes before being rescued by Jason, Keith later reunites with the group in the cave and faces a fate tied to the player's final ending choice: he is killed if Jason chooses to join Citra, or escapes the Rook Islands by boat with his friends if Jason chooses to save them.",
+                image: "keith_ramsey.jpg"
+            },
+            "earnhardt": {
+                name: "DR. ALEC EARNHARDT",
+                bio: "Dr. Alec Earnhardt is a supporting character and ally in Far Cry 3 who hails from Oxford, England, and arrived on the Rook Islands six years before the events of the game after a personal family tragedy led him to sail around the world. Discovering potent chemicals in the local flora, he set up a laboratory on the island where he both uses and manufactures drugs for the black market, while also treating wounds and providing shelter to Jason Brody and his rescued friends at his home and cave. Although he helps Jason and sends him to gather ingredients such as mushrooms for Daisy Lee, Earnhardt is mortally wounded during the story's late stages while trying to protect Jason's friends from attackers.",
+                image: "alec_earnhardt.jpg"
+            },
+            "grant": {
+                name: "GRANT BRODY",
+                bio: "Grant Brody is a 30 year old American character in Far Cry 3 who serves as the older brother of Jason and Riley Brody, a member of the US Army Reserve, and Daisy Lee's boyfriend. Born in the United States in 1982, he swam on high school and college teams, trained for the national swim team while in the Army, and promised his dying father to look after his brothers before they were captured by Vaas Montenegro's pirates during their Rook Islands vacation. During their escape attempt, Grant helps Jason free himself and take down guards, but he is shot in the neck by Vaas and dies in 2012, leaving Jason to carry on alone.",
+                image: "grant_brody.jpg"
+            }
+        }
+
+        function toggleSidebar () {
+            const sidebar = document.getElementById('sidebarMenu');
+            const overlay = document.getElementById('sidebarOverlay');
+
+            if (sidebar) {
+                sidebar.classList.toggle('active');
+            }
+            if (overlay) {
+                overlay.classList.toggle('active');
+            }
+        }
+
+        document. addEventListener('DOMContentLoaded', () => {
+           requestAnimationFrame(() => {
+                 document.body.classList.add('page-loaded');
+
+           });
+
+           const urlParams = new URLSearchParams(window.location.search);
+           const charaId = urlParams.get('id');
+
+           const listSection = document.getElementById('listSection');
+           const charaSection = document.getElementById('charaSection');
+
+           if (charaId){
+             if (listSection) listSection.style.display = 'none';
+             if (charaSection) charaSection.style.display = 'flex';
+
+             if (characters[charaId]){
+              const data = characters[charaId];
+              document.getElementById('chara-name').textContent = data.name;
+              document.getElementById('chara-bio').textContent = data.bio;
+              document.getElementById('chara-img').src = data.image || '';
+              charaSection.className = 'detail-chara chara-' + charaId;
+              
+             } else {
+              document.getElementById('chara-name').textContent = "NOT FOUND";
+              document.getElementById('chara-bio').textContent = "Character detail is not available";
+             }
+            } else {
+                if (charaSection) charaSection.style.display = 'none';
+                if (listSection) listSection.style.display = 'block';
+            }
+
+            const links = document.querySelectorAll('a');
+
+            links.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const targetUrl = link.getAttribute('href');
+
+                    if (targetUrl && targetUrl !== '#' && targetUrl !== '#' && !targetUrl.startsWith('javascript:')) {
+                        e.preventDefault();
+
+                        document.body.classList.remove('page-loaded');
+                        document.body.classList.add('page-fading-out');
+
+                        setTimeout(() => {
+                            window.location.href = targetUrl;
+                        }, 200);
+                    }
+                })
+            })
+        })
+    </script>
+
+    <div class="panel-chara" id="listSection">
+        <h3 class="chara-title">LIST CHARACTER</h3>
+        <div class="chara-list">
+             <a href="fc3_chara.html?id=jason" class="chara-item">Jason Brody</a>
+             <a href="fc3_chara.html?id=vaas" class="chara-item">Vaas Montenegro</a>
+             <a href="fc3_chara.html?id=hoyt" class="chara-item">Hoyt Volker</a>
+             <a href="fc3_chara.html?id=buck" class="chara-item">Buck Hughes</a>
+             <a href="fc3_chara.html?id=citra" class="chara-item">Citra       
+             Talugmai</a>
+             <a href="fc3_chara.html?id=dennis" class="chara-item">Dennis Rogers</a>
+             <a href="fc3_chara.html?id=willis" class="chara-item">Willis Huntley</a>
+             <a href="fc3_chara.html?id=sam" class="chara-item">Sam Becker</a>
+             <a href="fc3_chara.html?id=liza" class="chara-item">Liza Snow</a>
+              <a href="fc3_chara.html?id=riley" class="chara-item">Riley Brody</a>
+             <a href="fc3_chara.html?id=daisy" class="chara-item">Daisy Lee</a>
+             <a href="fc3_chara.html?id=oliver" class="chara-item">Oliver Carswell</a>
+             <a href="fc3_chara.html?id=keith" class="chara-item">Keith Ramsey</a>
+             <a href="fc3_chara.html?id=earnhardt" class="chara-item">Dr. Alec Earnhardt</a>
+            <a href="fc3_chara.html?id=grant" class="chara-item">Grant Brody</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1484 @@
+/* only for detail character page */
+@font-face {
+    font-family: 'fc3font';
+    src: url('.../farcry3_font/FARCEB__.TTF') format('truetype');
+}
+
+html, body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    background: transparent;
+}
+
+.detail-chara {
+    padding: 90px 20px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-self: flex-start;
+    width: fit-content;
+    white-space: nowrap;
+    color: white;
+    font-family: 'fc3font', Impact, sans-serif;
+    text-decoration: none;
+    font-size: 18px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    line-height: 1;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+.back-btn:hover {
+    color: #b0c4de;
+    transform: translateX(-5px);
+}
+
+.chara_outer-title {
+    font-family: 'fc3font', Impact, sans-serif;
+    font-size: 42px;
+    letter-spacing: 2px;
+    color: white;
+    text-transform: uppercase;
+    margin: 0 0 15px 90px;
+    padding: 0;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    box-sizing: border-box;
+}
+
+.chara-portrait {
+    position: relative;
+    z-index: 2;
+    margin-right: -100px;
+    flex-shrink: 0;
+}
+.chara-portrait img {
+    height: 550px;
+    width: auto;
+    display: block;
+    filter: drop-shadow(5px 5px 12px rgba(0, 0, 0, 0.8));
+    object-fit: contain;
+}
+
+.chara-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.chara-content {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    margin-top: 20px;
+    clear: both;
+}
+
+.chara_card_title {
+    font-family: 'fc3font', Impact, sans-serif !important;
+    font-size: 50px;
+    letter-spacing: 2px;
+    color: white;
+    text-transform: uppercase;
+    margin: 0 0 15px 0;
+    padding-bottom: 10px;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+    padding-left: 1px;
+    text-align: left;
+    padding-right: 60px;
+}
+
+.chara_detailcard {
+    position: relative;
+    z-index: 1;
+    background: rgba(10, 25, 35, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 25px 25px 25px 20px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 500px;
+    overflow-y: auto;
+
+    /* make it elegant */
+    max-height: 430px;
+    overflow-y: auto;
+}
+.chara_detailcard p {
+    line-height: 1.4;
+    font-size: 18px;
+    color: #e0e0e0;
+    font-family: Arial, sans-serif;
+    text-align: justify;
+    margin: 0;
+}
+
+/* for scrollbar on detail character */
+.chara_detailcard::-webkit-scrollbar {
+    width: 6px;
+}
+.chara_detailcard::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+}
+.chara_detailcard::-webkit-scrollbar-thumb {
+    background: #ffffff;
+    border-radius: 2px;
+}
+
+/* for mobile view */
+@media screen and (max-width: 768px) {
+    main.detail-chara#charaSection {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 0 15px;
+        margin: 0 auto;
+        box-sizing: border-box;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    .back-btn {
+        position: absolute;
+        top: 75px;
+        left: 15px;
+        margin-bottom: 0;
+        z-index: 10;
+    }
+
+    .chara-outer-title {
+        display: none;
+    }
+
+    .chara-content {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start !important;
+        justify-content: center;
+        width: 100%;
+        position: relative;
+        max-width: 100%;
+        margin: 0 auto;
+        box-sizing: border-box;
+        padding-right: 15px;
+    }
+
+    .chara-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 0;
+        width: 100%;
+        flex: 1;
+    }
+
+    .chara_card_title {
+        font-size: 22px;
+        margin: 0 0 6px 0;
+        padding-left: 1px;
+        text-align: left;
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 52px;
+        line-height: 1.1;
+        align-items: flex-end;
+    }
+
+    .chara-portrait {
+        position: relative;
+        margin-right: -60px;
+        z-index: 5;
+        flex-shrink: 0;
+    }
+    .chara-portrait img {
+        height: 300px;
+        width: auto;
+        display: block;
+        margin-top: 60px;
+        object-fit: contain;
+    }
+
+    .chara_detailcard {
+        width: 100%;
+        min-width: 0 !important;
+        padding: 18px 15px;
+        max-height: 250px;
+        margin-left: -20px;
+        box-sizing: border-box;
+        overflow-y: scroll !important;
+        -webkit-overflow-scrolling: touch;
+
+        /* for firefox mobile */
+        scrollbar-width: auto !important;
+        scrollbar-color: white rgba(0, 0, 0, 0.4) !important;
+    }
+    .chara_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+        text-align: justify;
+
+        -webkit-hypens: auto;
+        -ms-hypens: auto;
+        hyphens: auto;
+        word-break: break-word;
+    }
+    .chara_detailcard::-webkit-scrollbar {
+        display: block !important;
+        width: 5px !important;
+    }
+    .chara_detailcard::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.4) !important;
+    }
+    .chara_detailcard::-webkit-scrollbar-thumb {
+        background: white !important;
+        border-radius: 2px !important;
+    }
+    .chara_detailcard::-webkit-scrollbar-button,
+    .chara_detailcard::-webkit-scrollbar-button:single-button,
+    .chara_detailcard::-webkit-scrollbar-button:vertical:decrement,
+    .chara_detailcard::-webkit-scrollbar-button:vertical:increment{
+        display: none;
+        width: 0;
+        height: 0;
+    }
+}
+
+/* Vaas Montonegro */
+/* Tampilan default/Desktop only */
+@media screen and (min-width: 769px) {
+    /* Geser container portrait Vaas lebih ke kiri */
+    .chara-vaas .chara-portrait {
+        margin-right: -180px !important;
+    }
+
+    /* Ukuran gambar & posisi Vaas */
+    .chara-vaas .chara-portrait img {
+        height: 500px !important;
+        transform: translateX(-30px) !important;
+    }
+
+    /* Atur Judul Vaas biar gak ketutup & muat 1 baris */
+    .chara-vaas .chara_card_title {
+        font-size: 38px !important;    /* Dikecilkan biar nama panjangnya gak meluber */
+        padding-left: 100px !important; /* Dorong ke kanan melewati pistol Vaas */
+        padding-right: 0 !important;
+    }
+}
+
+/* for Desktop (769px Ke Atas) */
+@media screen and (min-width: 769px) {
+    .chara-vaas .chara_detailcard {
+        min-width: 0;
+        width: 500px;
+        margin-left: 130px;
+    }
+}
+/* For mobile */
+@media screen and (max-width: 768px) {
+
+    /* 1. Container kanan pembungkus Judul & Card */
+    .chara-vaas .chara-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important; /* Paksa judul & card sejajar di KANAN */
+        width: 100% !important;
+    }
+
+    /* 2. Judul Vaas (Geser ke Kanan & Sejajar Card) */
+    .chara-vaas .chara_card_title {
+        text-align: right !important;
+        width: 230px !important;         /* Samakan lebarnya dengan card */
+        font-size: 20px !important;
+        margin-bottom: 8px !important;
+        padding: 0 !important;
+        margin-top: 20px;
+    }
+
+    /* 3. Card Bio (Ramping & Geser ke Kanan) */
+    .chara-vaas .chara_detailcard {
+        min-width: 0 !important;
+        width: 180px !important;         /* Ukuran ramping pas */
+        margin-left: 10px !important;    /* Angka positif = Card bergeser ke KANAN lepas dari badan Vaas */
+        padding: 15px 12px !important;   /* Padding dalam normal */
+        box-sizing: border-box !important;
+        margin-top: -15px;
+    }
+
+    /* 4. Ukuran Teks di Dalam Card */
+    .chara-vaas .chara_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+
+    /* 5. Gambar Vaas di Kiri */
+    .chara-vaas .chara-portrait img {
+        height: 310px !important;
+        margin-top: 30px !important;
+        transform: none !important;
+    }
+}
+
+
+/* Hoyt Volker */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .chara-hoyt .chara-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -84px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .chara-hoyt .chara-portrait img {
+        height: 450px !important; /* untuk menyesuaikan ukuran gambar pada karakter */
+        transform: translateX(-20px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+        margin-top: 26px !important;
+    }
+
+    .chara-hoyt .chara_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama karakter berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .chara-hoyt .chara_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .chara-hoyt .chara-content {
+        justify-content: flex-start !important;
+    }
+
+    .chara-hoyt .chara-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .chara-hoyt .chara-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .chara-hoyt .chara-portrait img {
+        height: 194px !important;
+        margin-top: 100px !important; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-11px) !important; /* agar bagian karakter tumpang tindih dengan card */
+    }
+
+    .chara-hoyt .chara_card_title {
+        text-align: left !important; /* agar nama karakter berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 8px !important;
+        padding: 0 !important;
+    }
+
+    .chara-hoyt .chara_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .chara-hoyt .chara_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Buck Hughes */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .chara-buck .chara-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -84px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .chara-buck .chara-portrait img {
+        height: 445px !important;
+        transform: translateX(-39px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+        margin-top: 25px !important; /* menyesuaikan posisi karakter agar agak ke bawah */
+    }
+
+    .chara-buck .chara_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama karakter berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .chara-buck .chara_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .chara-buck .chara-content {
+        justify-content: flex-start !important;
+    }
+
+    .chara-buck .chara-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .chara-buck .chara-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .chara-buck .chara-portrait img {
+        height: 310px !important;
+        margin-top: 50px !important; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-11px) !important; /* agar bagian karakter tumpang tindih dengan card */
+    }
+
+    .chara-buck .chara_card_title {
+        text-align: left !important; /* agar nama karakter berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 8px !important;
+        padding: 0 !important;
+    }
+
+    .chara-buck .chara_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .chara-buck .chara_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Citra Talugmai */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .chara-citra .chara-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .chara-citra .chara-portrait img {
+        height: 480px !important;
+        transform: translateX(-40px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+         margin-top: 28px !important; /* menyesuaikan posisi karakter agar agak ke bawah */
+    }
+
+    .chara-citra .chara_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama karakter berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .chara-citra .chara_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .chara-citra .chara-content {
+        justify-content: flex-start !important;
+    }
+
+    .chara-citra .chara-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .chara-citra .chara-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .chara-citra .chara-portrait img {
+        height: 330px !important;
+        margin-top: 44px !important; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-11px) !important; /* agar bagian karakter tumpang tindih dengan card */
+    }
+
+    .chara-citra .chara_card_title {
+        text-align: left !important; /* agar nama karakter berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .chara-citra .chara_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .chara-citra .chara_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Dennis Rogers */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .chara-dennis .chara-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .chara-dennis .chara-portrait img {
+        height: 500px !important;
+        transform: translateX(-40px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+        margin-top: 28px !important;
+    }
+
+    .chara-dennis .chara_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama karakter berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .chara-dennis .chara_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .chara-dennis .chara-content {
+        justify-content: flex-start !important;
+    }
+
+    .chara-dennis .chara-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .chara-dennis .chara-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .chara-dennis .chara-portrait img {
+        height: 310px !important;
+        margin-top: 55px !important; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-11px) !important; /* agar bagian karakter tumpang tindih dengan card */
+    }
+
+    .chara-dennis .chara_card_title {
+        text-align: left !important; /* agar nama karakter berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 20px !important;
+        padding: 0 !important;
+    }
+
+    .chara-dennis .chara_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .chara-dennis .chara_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Willis Huntley */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .chara-willis .chara-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .chara-willis .chara-portrait img {
+        height: 450px !important;
+        margin-top: 35px !important; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-40px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .chara-willis .chara_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama karakter berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .chara-willis .chara_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .chara-willis .chara-content {
+        justify-content: flex-start !important;
+    }
+
+    .chara-willis .chara-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .chara-willis .chara-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .chara-willis .chara-portrait img {
+        height: 290px !important;
+        margin-top: 55px !important; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-11px) !important; /* agar bagian karakter tumpang tindih dengan card */
+    }
+
+    .chara-willis .chara_card_title {
+        text-align: left !important; /* agar nama karakter berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .chara-willis .chara_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .chara-willis .chara_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Sam Becker */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .chara-sam .chara-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -90px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .chara-sam .chara-portrait img {
+        height: 480px !important;
+        margin-top: 35px; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-40px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .chara-sam .chara_card_title {
+        font-size: 38px !important;
+        margin-bottom: 20px !important; /* memberi jarak space antara nama dan card */
+        padding-left: 20px !important; /* agar nama karakter berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .chara-sam .chara_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .chara-sam .chara-content {
+        justify-content: flex-start !important;
+    }
+
+    .chara-sam .chara-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .chara-sam .chara-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .chara-sam .chara-portrait img {
+        height: 280px !important;
+        margin-top: 60px !important; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-11px) !important; /* agar bagian karakter tumpang tindih dengan card */
+    }
+
+    .chara-sam .chara_card_title {
+        text-align: left !important; /* agar nama karakter berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 8px !important;
+        padding: 0 !important;
+    }
+
+    .chara-sam .chara_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .chara-sam .chara_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Liza Snow */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .chara-liza .chara-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .chara-liza .chara-portrait img {
+        height: 500px !important;
+        margin-top: 30px; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-40px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .chara-liza .chara_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama karakter berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .chara-liza .chara_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .chara-liza .chara-content {
+        justify-content: flex-start !important;
+    }
+
+    .chara-liza .chara-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .chara-liza .chara-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .chara-liza .chara-portrait img {
+        height: 280px !important;
+        margin-top: 55px !important; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-11px) !important; /* agar bagian karakter tumpang tindih dengan card */
+    }
+
+    .chara-liza .chara_card_title {
+        text-align: left !important; /* agar nama karakter berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 8px !important;
+        padding: 0 !important;
+    }
+
+    .chara-liza .chara_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .chara-liza .chara_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Riley Brody */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .chara-riley .chara-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .chara-riley .chara-portrait img {
+        height: 460px !important;
+        margin-top: 20px; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-40px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .chara-riley .chara_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama karakter berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .chara-riley .chara_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .chara-riley .chara-content {
+        justify-content: flex-start !important;
+    }
+
+    .chara-riley .chara-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .chara-riley .chara-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .chara-riley .chara-portrait img {
+        height: 280px !important;
+        margin-top: 55px !important; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-11px) !important; /* agar bagian karakter tumpang tindih dengan card */
+    }
+
+    .chara-riley .chara_card_title {
+        text-align: left !important; /* agar nama karakter berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 8px !important;
+        padding: 0 !important;
+    }
+
+    .chara-riley .chara_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .chara-riley .chara_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Daisy Lee */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .chara-daisy .chara-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .chara-daisy .chara-portrait img {
+        height: 474px !important;
+        margin-top: 26px; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-50px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .chara-daisy .chara_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama karakter berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .chara-daisy .chara_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .chara-daisy .chara-content {
+        justify-content: flex-start !important;
+    }
+
+    .chara-daisy .chara-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .chara-daisy .chara-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .chara-daisy .chara-portrait img {
+        height: 300px !important;
+        margin-top: 50px !important; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-14px) !important; /* agar bagian karakter tumpang tindih dengan card */
+    }
+
+    .chara-daisy .chara_card_title {
+        text-align: left !important; /* agar nama karakter berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 8px !important;
+        padding: 0 !important;
+    }
+
+    .chara-daisy .chara_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .chara-daisy .chara_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Oliver Carswell */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .chara-oliver .chara-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .chara-oliver .chara-portrait img {
+        height: 496px !important;
+        margin-top: 36px; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-50px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .chara-oliver .chara_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama karakter berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .chara-oliver .chara_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .chara-oliver .chara-content {
+        justify-content: flex-start !important;
+    }
+
+    .chara-oliver .chara-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .chara-oliver .chara-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .chara-oliver .chara-portrait img {
+        height: 300px !important;
+        margin-top: 45px !important; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-14px) !important; /* agar bagian karakter tumpang tindih dengan card */
+    }
+
+    .chara-oliver .chara_card_title {
+        text-align: left !important; /* agar nama karakter berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .chara-oliver .chara_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .chara-oliver .chara_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Keith Ramsey */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .chara-keith .chara-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .chara-keith .chara-portrait img {
+        height: 470px !important;
+        margin-top: 20px; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-40px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .chara-keith .chara_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama karakter berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .chara-keith .chara_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .chara-keith .chara-content {
+        justify-content: flex-start !important;
+    }
+
+    .chara-keith .chara-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .chara-keith .chara-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .chara-keith .chara-portrait img {
+        height: 300px !important;
+        margin-top: 54px !important; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-10px) !important; /* agar bagian karakter tumpang tindih dengan card */
+    }
+
+    .chara-keith .chara_card_title {
+        text-align: left !important; /* agar nama karakter berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .chara-keith .chara_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .chara-keith .chara_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Dr. Alec Earnhardt */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .chara-earnhardt .chara-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .chara-earnhardt .chara-portrait img {
+        height: 449px !important;
+        margin-top: 20px; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-60px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .chara-earnhardt .chara_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama karakter berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .chara-earnhardt .chara_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .chara-earnhardt .chara-content {
+        justify-content: flex-start !important;
+    }
+
+    .chara-earnhardt .chara-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .chara-earnhardt .chara-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .chara-earnhardt .chara-portrait img {
+        height: 270px !important;
+        margin-top: 45px !important; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-20px) !important; /* agar bagian karakter tumpang tindih dengan card */
+    }
+
+    .chara-earnhardt .chara_card_title {
+        text-align: left !important; /* agar nama karakter berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .chara-earnhardt .chara_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .chara-earnhardt .chara_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Grant Brody */
+/* Tampilan Desktop (> 768px) */
+@media screen and (min-width: 769px) {
+    .chara-grant .chara-portrait {
+        position: relative !important;
+        z-index: 10 !important; /* nilai 10 untuk membuat gambar tumpang tindih dengan card */
+        margin-right: -100px !important; /* untuk mengatur posisi gambar ke kanan card */
+        flex-shrink: 0 !important;
+    }
+
+    .chara-grant .chara-portrait img {
+        height: 470px !important;
+        margin-top: 20px; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-40px) !important; /* Ubah translateX: Makin ke arah 0px atau positif, gambar makin nindih ke kanan (ke arah card) */ 
+    }
+
+    .chara-grant .chara_card_title {
+        font-size: 38px !important;
+        margin-bottom: 12px !important;
+        padding-left: 20px !important; /* agar nama karakter berada di pas sebelah kiri atas card */
+        padding-right: 0 !important;
+        text-align: left !important;
+        margin-left: 0;
+        z-index: 1;
+    }
+
+    .chara-grant .chara_detailcard {
+        min-width: 0 !important;
+        width: 480px !important;
+        margin-left: 20px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .chara-grant .chara-content {
+        justify-content: flex-start !important;
+    }
+
+    .chara-grant .chara-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .chara-grant .chara-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .chara-grant .chara-portrait img {
+        height: 310px !important;
+        margin-top: 45px !important; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-10px) !important; /* agar bagian karakter tumpang tindih dengan card */
+    }
+
+    .chara-grant .chara_card_title {
+        text-align: left !important; /* agar nama karakter berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .chara-grant .chara_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .chara-grant .chara_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+
+/* Jason Brody */
+/* --- Tampilan Mobile (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    .chara-jason .chara-content {
+        justify-content: flex-start !important;
+    }
+
+    .chara-jason .chara-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        width: 100% !important;
+    }
+
+    .chara-jason .chara-portrait {
+        position: relative;
+        flex-shrink: 0;
+        margin-right: -40px !important; 
+        z-index: 10 !important;
+    }
+
+    .chara-jason .chara-portrait img {
+        height: 250px !important;
+        margin-top: 70px !important; /* menyesuaikan posisi karakter agar agak ke bawah */
+        transform: translateX(-5px) !important; /* agar bagian karakter tumpang tindih dengan card */
+    }
+
+    .chara-jason .chara_card_title {
+        text-align: left !important; /* agar nama karakter berada di kiri untuk bagian mobile */
+        width: 180px !important;
+        font-size: 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 15px !important; /* memberi jarak space antara nama dan card */
+        padding: 0 !important;
+    }
+
+    .chara-jason .chara_detailcard {
+        width: 180px !important;
+        min-width: 0 !important;
+        margin-left: 10px !important; 
+        margin-top: -15px !important;
+        padding: 15px 12px !important;
+    }
+
+    .chara-jason .chara_detailcard p {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+}

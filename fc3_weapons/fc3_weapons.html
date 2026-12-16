@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Weapons</title>
+    <link rel="stylesheet" href="../farcry3_mywiki.css">
+    <link rel="stylesheet" href="fc3_weapon_detail.css">
+    <style>
+        body {
+            background-image: url(../fc3_background2.jpg);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: scroll;
+        }
+    </style>
+</head>
+<body>
+    <header class="fc3-navbar">
+        <div class="nav-left">
+            <button class="chara-mbtn" onclick="toggleSidebar()">☰</button>
+            <a href="../farcry3_mywiki.html" class="nav-logo-link" arial-label="Home">
+                <div class="nav-logo">
+                    <img src="../fc3_logo.png" alt="Far Cry 3">
+                </div>
+            </a>
+            <span class="nav-title">MyWiki by Izaz</span>
+        </div>
+    </header>
+
+    <nav class="nav-sidebar" id="sidebarMenu">
+        <a href="../farcry3_mywiki.html">HOME</a>
+        <a href="../fc3_character/fc3_chara.html">CHARACTERS</a>
+        <a href="../fc3_map_revisi/fc3_map.html">MAPS</a>
+        <a href="../fc3_animals/fc3_animals.html">ANIMALS</a>
+        <a href="fc3_weapons.html">WEAPONS</a>
+    </nav>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <main class="weapon-main-container">
+        
+        <!-- LIST WEAPONS -->
+        <div class="panel-chara" id="listSection">
+            <h3 class="chara-title">LIST WEAPONS</h3>
+            <div class="chara-list">
+                 <a href="fc3_weapons.html?id=handguns" class="chara-item">Handguns</a>
+                 <a href="fc3_weapons.html?id=shotguns" class="chara-item">Shotguns</a>
+                 <a href="fc3_weapons.html?id=submachine-guns" class="chara-item">Submachine Guns</a>
+                 <a href="fc3_weapons.html?id=assault-rifles" class="chara-item">Assault Rifles</a>
+                 <a href="fc3_weapons.html?id=sniper-rifles" class="chara-item">Sniper Rifles</a>
+                 <a href="fc3_weapons.html?id=lmg" class="chara-item">Machine Guns</a>
+                 <a href="fc3_weapons.html?id=launchers" class="chara-item">Launchers</a>
+                 <a href="fc3_weapons.html?id=specials" class="chara-item">Specials</a>
+                 <a href="fc3_weapons.html?id=melee" class="chara-item">Melee Weapons</a>
+            </div>
+        </div>
+
+
+        <!-- KONTEN TABEL PER KATEGORI (DISEKAT BERDASARKAN ID) -->
+        <div class="weapon-table-section" id="tableSection" style="display:none;">
+            <a href="fc3_weapons.html" class="back-btn">← BACK TO LIST</a>
+            <h1 id="category-title" class="weapon-category-title">LOADING</h1>
+
+            <div class="table-responsive-wrapper">
+                
+                <!-- FOR HANDGUNS TABLE -->
+                <div class="weapon-category-box" id="content-handguns" style="display:none;">
+                    <table class="fc3-wiki-table">
+                        <thead>
+                            <tr><th>Icon</th><th>Weapon</th><th>Price</th><th>Attachments</th></tr>
+                        </thead>
+                        <tbody>
+                            <!-- TEMPAT EDIT HANDGUNS -->
+                            <tr>
+                                <td class="col-icon"><img src="fc3_1911.jpg" alt="1911"></td>
+                                <td class="col-name">1911</a></td>
+                                <td class="col-price">$60</td>
+                                <td class="col-attachments">N/A</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="fc3_6P9.jpg" alt="6P9"></td>
+                                <td class="col-name">6P9</a></td>
+                                <td class="col-price">$680<br><span class="sub-text">(becomes free after activating 1 Radio Tower)</span></td>
+                                <td class="col-attachments">Sound Suppressor Extended Magazine Night Sight</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="fc3_44magnum.jpg" alt="44 Magnum"></td>
+                                <td class="col-name">44 MAGNUM</a></td>
+                                <td class="col-price">$950<br><span class="sub-text">(becomes free after activating 11 Radio Tower)</span></td>
+                                <td class="col-attachments">Extended Barrel Night Sight Red Dot Sight Reflex Sight</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="fc3_D50.jpg" alt="D50"></td>
+                                <td class="col-name">D50</a></td>
+                                <td class="col-price">$1,300<br><span class="sub-text">(becomes free after activating 12 Radio Tower)</span></td>
+                                <td class="col-attachments">Extended Magazine Night Sight Optical Sight Red Dot Sight Reflex Sight
+</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+                <!-- FOR SHOTGUNS TABLE -->
+                <div class="weapon-category-box" id="content-shotguns" style="display:none;">
+                    <table class="fc3-wiki-table">
+                        <thead>
+                            <tr><th>Icon</th><th>Weapon</th><th>Price</th><th>Attachments</th></tr>
+                        </thead>
+                        <tbody>
+                            <!-- TEMPAT EDIT SHOTGUNS -->
+                            <tr>
+                                <td class="col-icon"><img src="M133_fc3.jpg" alt="M133"></td>
+                                <td class="col-name">M133</a></td>
+                                <td class="col-price">$660<br><span class="sub-text">(becomes free after activating 12 Radio Tower)</span></td>
+                                <td class="col-attachments">Sound Suppressor, Extended Magazine, High Power Scope, Illuminated Scope</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="1887_fc3.jpg" alt="1887"></td>
+                                <td class="col-name">1887</a></td>
+                                <td class="col-price">$860<br><span class="sub-text">(becomes free after activating 4 Radio Towers)</span></td>
+                                <td class="col-attachments">Extended Magazine, Night Sight, Red Dot Sight, Reflex Sight</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="SPAS12_fc3.jpg" alt="SPAS-12"></td>
+                                <td class="col-name">SPAS-12</a></td>
+                                <td class="col-price">$1,600<br><span class="sub-text">(becomes free after activating 13 Radio Towers)</span></td>
+                                <td class="col-attachments">Extended Magazine, Night Sight, Red Dot Sight, Reflex Sight</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+                <!-- FOR SUBMACHINE GUNS -->
+                <div class="weapon-category-box" id="content-submachine-guns" style="display:none;">
+                    <table class="fc3-wiki-table">
+                        <thead>
+                            <tr><th>Icon</th><th>Weapon</th><th>Price</th><th>Attachments</th></tr>
+                        </thead>
+                        <tbody>
+                            <!-- TEMPAT EDIT SUBMACHINE GUNS -->
+                            <tr>
+                                <td class="col-icon"><img src="skorpion_fc3.jpg" alt="Skorpion"></td>
+                                <td class="col-name"><a>SKORPION</a></td>
+                                <td class="col-price">$425<br><span class="sub-text">(becomes free after activating 2 Radio Towers)</span></td>
+                                <td class="col-attachments">Sound Supressor, Extended, Magazine</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="a2000_fc3.jpg" alt="A2000"></td>
+                                <td class="col-name"><a>A2000</a></td>
+                                <td class="col-price">$600<br><span class="sub-text">(becomes free after activating 5 Radio Towers)</span></td>
+                                <td class="col-attachments">Sound Suppressor, Reflex Sight, Red Dot Sight</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="mp5_fc3.jpg" alt="MP5"></td>
+                                <td class="col-name"><a>MP5</a></td>
+                                <td class="col-price">$900<br><span class="sub-text">(becomes free after activating 9 Radio Towers)</span></td>
+                                <td class="col-attachments">Sound Suppressor, Extended, Magazine, Red Dot Sight, Reflex Sight</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="vector45acp_fc3.jpg" alt="Vector .45 ACP"></td>
+                                <td class="col-name"><a>VECTOR .45 ACP</a></td>
+                                <td class="col-price">$3,275<br><span class="sub-text">(becomes free after activating 12 Radio Towers)</span></td>
+                                <td class="col-attachments">Sound Supressor, Extended, Magazine, Optical Sight, Red Dot Sight, Reflex Sight</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="bz19_fc3.jpg" alt="BZ19"></td>
+                                <td class="col-name"><a>BZ19</a></td>
+                                <td class="col-price">$1,800<br><span class="sub-text">(becomes free after activating 14 Radio Towers)</span></td>
+                                <td class="col-attachments">Sound Suppressor, Optical Sight, Red Dot Sight, Reflex Sight</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+                <!-- FOR ASSAULT RIFLES -->
+                <div class="weapon-category-box" id="content-assault-rifles" style="display:none;">
+                    <table class="fc3-wiki-table">
+                        <thead>
+                            <tr><th>Icon</th><th>Weapon</th><th>Price</th><th>Attachments</th></tr>
+                        </thead>
+                        <tbody>
+                            <!-- TEMPAT EDIT ASSAULT RIFLES -->
+                            <tr>
+                                <td class="col-icon"><img src="ak47_fc3.jpg" alt="AK-47"></td>
+                                <td class="col-name"><a>AK-47</a></td>
+                                <td class="col-price">$375<br><span class="sub-text">(becomes free after activating 2 Radio Towers)</span></td>
+                                <td class="col-attachments">None</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="stg90_fc3.jpg" alt="STG-90"></td>
+                                <td class="col-name"><a>STG-90</a></td>
+                                <td class="col-price">$700<br><span class="sub-text">(becomes free after activating 1 Radio Towers)</span></td>
+                                <td class="col-attachments">Extended Magazine, Reflex Sight, Red Dot Sight</td>
+                            </tr>
+                             <tr>
+                                <td class="col-icon"><img src="f1_fc3.jpg" alt="F1"></td>
+                                <td class="col-name"><a>F1</a></td>
+                                <td class="col-price">$1,450<br><span class="sub-text">(becomes free after activating 8 Radio Towers)</span></td>
+                                <td class="col-attachments">Sound Suppressor, Extended Magazine, Optical Sight, Red Dot Sight, Reflex Sight</td>
+                            </tr>
+                             <tr>
+                                <td class="col-icon"><img src="ms16_fc3.jpg" alt="MS16"></td>
+                                <td class="col-name"><a>MS16</a></td>
+                                <td class="col-price">$1,700<br><span class="sub-text">(becomes free after activating 10 Radio Towers)</span></td>
+                                <td class="col-attachments">Red Dot Sight, Extended Magazine, Reflex Sight, Sound Suppressor, Optic Sight</td>
+                            </tr>
+                             <tr>
+                                <td class="col-icon"><img src="p416_fc3.jpg" alt="P416"></td>
+                                <td class="col-name"><a>P416</a></td>
+                                <td class="col-price">$1,980<br><span class="sub-text">(becomes free after activating 15 Radio Towers)</span></td>
+                                <td class="col-attachments">Extended Magazine, Marksman Sight, Optical Sight, Red Dot Sight, Reflex Sight</td>
+                            </tr>
+                             <tr>
+                                <td class="col-icon"><img src="ace_fc3.jpg" alt="ACE"></td>
+                                <td class="col-name"><a>ACE</a></td>
+                                <td class="col-price">$2,250<br><span class="sub-text">(becomes free after activating 13 Radio Towers)</span></td>
+                                <td class="col-attachments">Extended Magazine, Marksman Sight, Optical Sight, Red Dot Sight, Reflex Sight</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+                <!-- FOR SNIPER RIFLES -->
+                <div class="weapon-category-box" id="content-sniper-rifles" style="display:none;">
+                    <table class="fc3-wiki-table">
+                        <thead>
+                            <tr><th>Icon</th><th>Weapon</th><th>Price</th><th>Attachments</th></tr>
+                        </thead>
+                        <tbody>
+                            <!-- TEMPAT EDIT SNIPER RIFLES -->
+                            <tr>
+                                <td class="col-icon"><img src="svd_fc3.jpg" alt="SVD"></td>
+                                <td class="col-name"><a>SVD</a></td>
+                                <td class="col-price">$1,100<br><span class="sub-text">(becomes free after activating 3 Radio Towers)</span></td>
+                                <td class="col-attachments">None</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="m700_fc3.jpg" alt="M-700"></td>
+                                <td class="col-name"><a>M-700</a></td>
+                                <td class="col-price">$1,800<br><span class="sub-text">(becomes free after activating 6 Radio Towers)</span></td>
+                                <td class="col-attachments">Sound Suppressor, Extended Magazine, High Power Scope, Illuminated Scope</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="z93_fc3.jpg" alt="Z93"></td>
+                                <td class="col-name"><a>Z93</a></td>
+                                <td class="col-price">$3,400<br><span class="sub-text">(becomes free after activating 15 Radio Towers)</span></td>
+                                <td class="col-attachments">Sound Suppressor, Extended Magazine, High Power Scope, Illuminated Scope</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+                <!-- FOR MACHINE GUNS -->
+                <div class="weapon-category-box" id="content-lmg" style="display:none;">
+                    <table class="fc3-wiki-table">
+                        <thead>
+                            <tr><th>Icon</th><th>Weapon</th><th>Price</th><th>Attachments</th></tr>
+                        </thead>
+                        <tbody>
+                            <!-- TEMPAT EDIT LMG -->
+                            <tr>
+                                <td class="col-icon"><img src="dshk_fc3.jpg" alt="DShK"></td>
+                                <td class="col-name"><a>DSHK</a></td>
+                                <td class="col-price">N/A</td>
+                                <td class="col-attachments">None</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="pkm_fc3.jpg" alt="PKM"></td>
+                                <td class="col-name"><a>PKM</a></td>
+                                <td class="col-price">$1,125<br><span class="sub-text">(becomes free after activating 4 Radio Towers)</span></td>
+                                <td class="col-attachments">None</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="u100_fc3.jpg" alt="U100"></td>
+                                <td class="col-name"><a>U100</a></td>
+                                <td class="col-price">$1,950<br><span class="sub-text">(becomes free after activating 7 Radio Towers)</span></td>
+                                <td class="col-attachments">Extended Magazine, Optical Sight, Red Dot Sight, Reflex Sight</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="mkg_fc3.jpg" alt="MKG"></td>
+                                <td class="col-name"><a>MKG</a></td>
+                                <td class="col-price">$2,800<br><span class="sub-text">(becomes free after activating 14 Radio Towers)</span></td>
+                                <td class="col-attachments">Extended Magazine, Marksman Sight, Optical Sight, Red Dot Sight, Reflex Sight</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+                <!-- FOR LAUNCHERS -->
+                <div class="weapon-category-box" id="content-launchers" style="display:none;">
+                    <table class="fc3-wiki-table">
+                        <thead>
+                            <tr><th>Icon</th><th>Weapon</th><th>Price</th><th>Attachments</th></tr>
+                        </thead>
+                        <tbody>
+                            <!-- TEMPAT EDIT LAUNCHERS -->
+                            <tr>
+                                <td class="col-icon"><img src="rpg7_fc3.jpg" alt="RPG-7"></td>
+                                <td class="col-name"><a>RPG-7</a></td>
+                                <td class="col-price">$2,500<br><span class="sub-text">(becomes free after activating 6 Radio Towers)</span></td>
+                                <td class="col-attachments">None</td>
+                            </tr>
+                             <tr>
+                                <td class="col-icon"><img src="gl94_fc3.jpg" alt="GL-94"></td>
+                                <td class="col-name"><a>GL-94</a></td>
+                                <td class="col-price">$800<br><span class="sub-text">(becomes free after activating 14 Radio Towers)</span></td>
+                                <td class="col-attachments">None</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+                <!-- FOR SPECIALS WEAPONS -->
+                <div class="weapon-category-box" id="content-specials" style="display:none;">
+                    <table class="fc3-wiki-table">
+                        <thead>
+                            <tr><th>Icon</th><th>Weapon</th><th>Price</th><th>Attachments</th></tr>
+                        </thead>
+                        <tbody>
+                            <!-- TEMPAT EDIT SPECIALS WEAPONS -->
+                            <tr>
+                                <td class="col-icon"><img src="repairtool_fc3.jpg" alt="Repair Tool"></td>
+                                <td class="col-name"><a>REPAIR TOOL</a></td>
+                                <td class="col-price">$400<br><span class="sub-text">(becomes free after activating 2 Radio Towers)</span></td>
+                                <td class="col-attachments">None</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="flaregun_fc3.jpg" alt="Flare Gun"></td>
+                                <td class="col-name"><a>FLARE GUN</a></td>
+                                <td class="col-price">$500<br><span class="sub-text">(becomes free after activating 7 Radio Towers)</span></td>
+                                <td class="col-attachments">None</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="recurvebow_fc3.jpg" alt="Recurve Bow"></td>
+                                <td class="col-name"><a>RECURVE BOW</a></td>
+                                <td class="col-price">$925<br><span class="sub-text">(becomes free after activating 3 Radio Towers)</span></td>
+                                <td class="col-attachments">Red Dot Sight, Marksman Sight</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="flamethrower_fc3.jpg" alt="Flame Thrower"></td>
+                                <td class="col-name"><a>FLAMETHROWER</a></td>
+                                <td class="col-price">$2,400<br><span class="sub-text">(becomes free after activating 5 Radio Towers)</span></td>
+                                <td class="col-attachments">Large Fuel Tank</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="recurvebow_predator_fc3.jpg" alt="Recurve Bow Predator"></td>
+                                <td class="col-name"><a>RECURVE BOW PREDATOR</a></td>
+                                <td class="col-price">-</td>
+                                <td class="col-attachments">Red Dot Sight, Marksman Sight</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+                <!-- FOR MELEE WEAPONS -->
+                <div class="weapon-category-box" id="content-melee" style="display:none;">
+                    <table class="fc3-wiki-table">
+                        <thead>
+                            <tr><th>Icon</th><th>Weapon</th><th>Requirements</th><th>Attachments</th></tr>
+                        </thead>
+                        <tbody>
+                            <!-- TEMPAT EDIT MELEE WEAPONS -->
+                            <tr>
+                                <td class="col-icon"><img src="machete_fc3.jpg" alt="Machete"></td>
+                                <td class="col-name"><a>MACHETE</a></td>
+                                <td class="col-price">Complete Make a Break for it mission</td>
+                                <td class="col-attachments">None</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="japanesetanto_fc3.jpg" alt="Japanese Tanto"></td>
+                                <td class="col-name"><a>JAPANESE TANTO</a></td>
+                                <td class="col-price">Collect 6 Letters of the Lost</td>
+                                <td class="col-attachments">None</td>
+                            </tr>
+                            <tr>
+                                <td class="col-icon"><img src="tribalknife_fc3.jpg" alt="Tribal Knife"></td>
+                                <td class="col-name"><a>TRIBAL KNIFE</a></td>
+                                <td class="col-price">Pre-order the game or purchase a DLC</td>
+                                <td class="col-attachments">None</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function toggleSidebar () {
+            const sidebar = document.getElementById('sidebarMenu');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar) sidebar.classList.toggle('active');
+            if (overlay) overlay.classList.toggle('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            requestAnimationFrame(() => {
+                document.body.classList.add('page-loaded');
+            });
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const weaponId = urlParams.get('id');
+
+            const listSection = document.getElementById('listSection');
+            const tableSection = document.getElementById('tableSection');
+
+            if (weaponId) {
+                if (listSection) listSection.style.display = 'none';
+                if (tableSection) tableSection.style.display = 'block';
+
+                // Sembunyikan semua kotak tabel kategori dulu
+                const allCategoryBoxes = document.querySelectorAll('.weapon-category-box');
+                allCategoryBoxes.forEach(box => box.style.display = 'none');
+
+                // Tampilkan hanya kotak tabel yang sesuai dengan ID URL
+                const targetBox = document.getElementById('content-' + weaponId);
+                if (targetBox) {
+                    targetBox.style.display = 'block';
+                }
+
+                // Judul dinamis otomatis sesuai kategori
+                const titleMap = {
+                    "handguns": "HANDGUNS",
+                    "shotguns": "SHOTGUNS",
+                    "submachine-guns": "SUBMACHINE GUNS",
+                    "assault-rifles": "ASSAULT RIFLES",
+                    "sniper-rifles": "SNIPER RIFLES",
+                    "lmg": "MACHINE GUNS",
+                    "launchers": "LAUNCHERS",
+                    "specials": "SPECIALS",
+                    "melee": "MELEE WEAPONS"
+                };
+
+                document.getElementById('category-title').textContent = titleMap[weaponId] || "WEAPONS";
+            } else {
+                if (tableSection) tableSection.style.display = 'none';
+                if (listSection) listSection.style.display = 'block';
+            }
+
+            const links = document.querySelectorAll('a');
+            links.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const targetUrl = link.getAttribute('href');
+                    if (targetUrl && targetUrl !== '#' && !targetUrl.startsWith('javascript:')) {
+                        e.preventDefault();
+                        document.body.classList.remove('page-loaded');
+                        document.body.classList.add('page-fading-out');
+                        setTimeout(() => {
+                            window.location.href = targetUrl;
+                        }, 200);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
